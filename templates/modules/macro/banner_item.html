@@ -18,7 +18,7 @@
             class="thumbnail lazyload"
             th:data-src="${post.spec.cover}"
             th:src="${theme.config.carousel.banner_lazyload_img}"
-            onerror="Joe.errorImg(this, 'HomeErrImg')"
+            onerror="Virelo.errorImg(this, 'HomeErrImg')"
             alt="${category.spec.displayName}"
           />
 
@@ -27,7 +27,7 @@
 
             <p class="subtitle">[[${post.status.excerpt}]]</p>
           </div>
-          <i class="joe-font joe-icon-zhifeiji"></i>
+          <i class="virelo-font virelo-icon-zhifeiji"></i>
         </a>
       </div>
     </th:block>
