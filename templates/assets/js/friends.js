@@ -2,8 +2,8 @@
 const friendContext = {
 	/* 激活列表特效 */
 	initEffect() {
-		$(".joe_loading").remove();
-		$(".joe_friends__list").removeClass("hidden");
+		$(".virelo_loading").remove();
+		$(".virelo_friends__list").removeClass("hidden");
 		if (!ThemeConfig.enable_friend_effect) return;
 		new WOW({
 			boxClass: "wow",
