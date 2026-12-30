@@ -13,20 +13,20 @@
           <th:block th:replace="~{modules/macro/big_banner :: big_banner(${title})}" />
         </th:block>
         <div
-          class="joe_container joe_main_container page-category"
+          class="virelo_container virelo_main_container page-category"
           th:classappend="${theme.config.theme.enable_show_in_up ? 'animated fadeIn':''}"
         >
-          <div class="joe_main">
-            <div class="joe_archive">
-              <div class="joe_archive__title">
-                <div class="joe_archive__title-title">
-                  <i class="joe-font joe-icon-feather joe_archive__title-icon"></i>以下是
+          <div class="virelo_main">
+            <div class="virelo_archive">
+              <div class="virelo_archive__title">
+                <div class="virelo_archive__title-title">
+                  <i class="virelo-font virelo-icon-feather virelo_archive__title-icon"></i>以下是
                   <span class="muted ellipsis">[[${category.spec.displayName}]]</span>
                   <span>相关的文章</span>
                 </div>
               </div>
 
-              <ul class="joe_archive__list joe_list">
+              <ul class="virelo_archive__list virelo_list">
                 <th:block th:each="post, iteration : ${posts.items}">
                   <th:block th:replace="~{modules/macro/post_item :: post_item}" />
                 </th:block>
