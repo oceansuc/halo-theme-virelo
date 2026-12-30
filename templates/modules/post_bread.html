@@ -1,10 +1,10 @@
 <!doctype html>
 <html th:lang="${#locale.toLanguageTag}" xmlns:th="https://www.thymeleaf.org">
   <th:block th:fragment="post_bread">
-    <div class="joe_container joe_bread">
-      <ul class="joe_bread__bread">
+    <div class="virelo_container virelo_bread">
+      <ul class="virelo_bread__bread">
         <li class="item">
-          <i class="jiewen joe-icon-shouye"></i>
+          <i class="jiewen virelo-icon-shouye"></i>
           <a href="/" class="link" title="首页">首页</a>
         </li>
         <th:block th:if="${not #lists.isEmpty(post.categories)}">
