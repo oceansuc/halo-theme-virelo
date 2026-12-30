@@ -14,7 +14,7 @@
         th:if="${theme.config.other.enable_clean_mode != true} and ${theme.config.post.enable_comment}"
       >
         <li class="post-operate-comment">
-          <i class="joe-font joe-icon-message"></i>
+          <i class="virelo-font virelo-icon-message"></i>
           <th:block
             th:if="${post.stats.comment gt 0} and (${theme.config.basic.comment_option == 'default'} or ${#strings.trim(theme.config.basic.waline.waline_serverURL) ==''})"
           >
@@ -33,7 +33,7 @@
         th:if="${theme.config.post.enable_share} and ${#annotations.getOrDefault(post, 'enable_share', 'true')}"
       >
         <li class="post-operate-share">
-          <i class="joe-font joe-icon-huifu"></i>
+          <i class="virelo-font virelo-icon-huifu"></i>
           <div class="share-icon-list">
             <th:block th:if="${theme.config.post.enable_share_weixin}">
               <a id="share_to_weixin" href="javascript:;" title="分享到微信">
@@ -164,7 +164,7 @@
         th:if="${theme.config.post.enable_donate} and ${#annotations.getOrDefault(post, 'enable_donate','true')}"
       >
         <li class="post-operate-donate">
-          <i class="joe-font joe-icon-shang"></i>
+          <i class="virelo-font virelo-icon-shang"></i>
           <th:block th:replace="~{modules/donate :: donate}" />
         </li>
       </th:block>
