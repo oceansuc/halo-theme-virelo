@@ -4,14 +4,14 @@
 
 
 ```HTML
-<joe-mtitle title="牛鞭牛鞭"></joe-mtitle>
+<virelo-mtitle title="牛鞭牛鞭"></virelo-mtitle>
 ```
 
 行内代码
 
 
 ```
-`halo-theme-joe2.0`
+`Virelo`
 ```
 
 ## 代码块
@@ -56,14 +56,14 @@
 
 
 ```HTML
-<joe-abtn color="#409eff" content="多彩按钮"></joe-abtn>
+<virelo-abtn color="#409eff" content="多彩按钮"></virelo-abtn>
 ```
 
 ## 带图标按钮
 
 
 ```HTML
-<joe-abtn icon="fa-bell" content="带图标按钮"></joe-abtn>
+<virelo-abtn icon="fa-bell" content="带图标按钮"></virelo-abtn>
 ```
 
 ## 圆角按钮
@@ -71,52 +71,52 @@
 
 
 ```HTML
-<joe-abtn radius="12px" content="圆角按钮"></joe-abtn>
+<virelo-abtn radius="12px" content="圆角按钮"></virelo-abtn>
 ```
 
 ## 搭配在一起使用
 
 
 ```HTML
-<joe-abtn
+<virelo-abtn
   color="#409eff"
   icon="fa-bell"
   href="#"
   radius="3px"
-  content="搭配在一起"></joe-abtn>
+  content="搭配在一起"></virelo-abtn>
 ```
 
 ## 便条按钮
 
 
 ```HTML
-<joe-anote href="#" type="secondary" content="便条按钮"></joe-anote>
-<joe-anote icon="fa-bus" href="#" type="success" content="便条按钮"></joe-anote>
-<joe-anote icon="fa-bus" href="#" type="warning" content="便条按钮"></joe-anote>
-<joe-anote icon="fa-bus" href="#" type="error" content="便条按钮"></joe-anote>
-<joe-anote icon="fa-bus" href="#" type="info" content="便条按钮"></joe-anote>
+<virelo-anote href="#" type="secondary" content="便条按钮"></virelo-anote>
+<virelo-anote icon="fa-bus" href="#" type="success" content="便条按钮"></virelo-anote>
+<virelo-anote icon="fa-bus" href="#" type="warning" content="便条按钮"></virelo-anote>
+<virelo-anote icon="fa-bus" href="#" type="error" content="便条按钮"></virelo-anote>
+<virelo-anote icon="fa-bus" href="#" type="info" content="便条按钮"></virelo-anote>
 ```
 
 ## 复制按钮
 
 
 ```HTML
-<joe-copy
+<virelo-copy
   title="点击复制"
   content="这是一段美好的鸡汤文"
   color="green"
-  bold></joe-copy>
+  bold></virelo-copy>
 ```
 
 ## 标签按钮
 
 
 ```HTML
-<joe-anote
+<virelo-anote
   icon="fa-download"
   href="#"
   type="success"
-  content="标签按钮"></joe-anote>
+  content="标签按钮"></virelo-anote>
 ```
 
 ## 网盘按钮
@@ -124,16 +124,16 @@
 
 
 ```HTML
-<joe-cloud type="default" url="" password=""></joe-cloud>
-<joe-cloud type="360" url="" password=""></joe-cloud>
-<joe-cloud type="bd" url="" password="bn6f"></joe-cloud>
-<joe-cloud type="ty" url="" password=""></joe-cloud>
-<joe-cloud type="ct" url="" password=""></joe-cloud>
-<joe-cloud type="wy" url="" password=""></joe-cloud>
-<joe-cloud type="github" url="" password=""></joe-cloud>
-<joe-cloud type="gitee" url="" password=""></joe-cloud>
-<joe-cloud type="lz" url="" password=""></joe-cloud>
-<joe-cloud type="ad" url="" password=""></joe-cloud>
+<virelo-cloud type="default" url="" password=""></virelo-cloud>
+<virelo-cloud type="360" url="" password=""></virelo-cloud>
+<virelo-cloud type="bd" url="" password="bn6f"></virelo-cloud>
+<virelo-cloud type="ty" url="" password=""></virelo-cloud>
+<virelo-cloud type="ct" url="" password=""></virelo-cloud>
+<virelo-cloud type="wy" url="" password=""></virelo-cloud>
+<virelo-cloud type="github" url="" password=""></virelo-cloud>
+<virelo-cloud type="gitee" url="" password=""></virelo-cloud>
+<virelo-cloud type="lz" url="" password=""></virelo-cloud>
+<virelo-cloud type="ad" url="" password=""></virelo-cloud>
 ```
 
 ### 装饰元素
@@ -144,93 +144,93 @@
 
 ## 跑马灯
 
-<span class="joe_lamp"></span>
+<span class="virelo_lamp"></span>
 
 ```HTML
-<span class="joe_lamp"></span>
+<span class="virelo_lamp"></span>
 ```
 
 ## 进度条
 
 
 ```HTML
-<joe-progress percentage="50%" color="#6ce766"></joe-progress>
+<virelo-progress percentage="50%" color="#6ce766"></virelo-progress>
 ```
 
 ## 彩色虚线
 
 ```HTML
-<joe-dotted></joe-dotted>
-<joe-dotted startcolor="#1772e8" endcolor="#4cd327"></joe-dotted>
+<virelo-dotted></virelo-dotted>
+<virelo-dotted startcolor="#1772e8" endcolor="#4cd327"></virelo-dotted>
 ```
 
 ## Tabs
 
 
 ```HTML
-<joe-tabs>
+<virelo-tabs>
   <div class="_tpl">
     {tabs-pane 第一个}单身狗的故事{/tabs-pane}
     {tabs-pane 第二个}小说家的故事{/tabs-pane}
   </div>
-</joe-tabs>
+</virelo-tabs>
 ```
 
 ## 时间线
 
 ```HTML
-<joe-timeline>
+<virelo-timeline>
  <div class="_tpl">
    {timeline-item 2020}10元{/timeline-item}
    {timeline-item 2021}20元{/timeline-item}
    {timeline-item 2022}100元{/timeline-item}
  </div>
-</joe-timeline>
+</virelo-timeline>
 ```
 
 ## 视频播放
 
 
 ```HTML
-<joe-dplayer src="https://stream7.iqilu.com/10339/upload_transcode/202002/17/20200217101826WjyFCbUXQ2.mp4"></joe-dplyer>
+<virelo-dplayer src="https://stream7.iqilu.com/10339/upload_transcode/202002/17/20200217101826WjyFCbUXQ2.mp4"></virelo-dplyer>
 ```
 
 ## Bilibili 视频
 
 
 ```HTML
-<joe-bilibili bvid="BV12h411k7vr"></joe-bilibili>
+<virelo-bilibili bvid="BV12h411k7vr"></virelo-bilibili>
 ```
 
 ## PDF预览
 
 
 ```HTML
-<joe-pdf src="/upload/Node的设计与实现-0a7b571b1a5b4a0d8f810a253afe7077.pdf"></joe-pdf>
+<virelo-pdf src="/upload/Node的设计与实现-0a7b571b1a5b4a0d8f810a253afe7077.pdf"></virelo-pdf>
 ```
 
 ## 网易云歌单
 
 ```HTML
-<joe-mlist id="6800335663"></joe-mlist>
+<virelo-mlist id="6800335663"></virelo-mlist>
 ```
 
 ## 网易云单曲
 
 
 ```HTML
-<joe-music id="1303046498"></joe-music>
+<virelo-music id="1303046498"></virelo-music>
 ```
 
 ## 音乐播放器
 
 ```HTML
-<joe-mp3
+<virelo-mp3
   name="天生狂野-柴古唐斯主题曲"
   url="https://bbchin.com/upload/2022/04/%E5%A4%A9%E7%94%9F%E7%8B%82%E9%87%8E-%E6%9F%B4%E5%8F%A4%E5%94%90%E6%96%AF%E4%B8%BB%E9%A2%98%E6%9B%B2.mp3"
   theme="red"
   cover="https://bbchin.com/upload/2022/04/cgts.png"
-  autoplay></joe-mp3>
+  autoplay></virelo-mp3>
 ```
 
 ### 提示元素
@@ -238,13 +238,13 @@
 
 
 ```HTML
-<joe-message type="info" content="普通消息"></joe-message>
-<joe-message type="warning" content="警告消息"></joe-message>
-<joe-message type="error" content="错误消息"></joe-message>
+<virelo-message type="info" content="普通消息"></virelo-message>
+<virelo-message type="warning" content="警告消息"></virelo-message>
+<virelo-message type="error" content="错误消息"></virelo-message>
 ```
 
 ### 提示注意事项
 
-> 以上大部分为 webcomponents 组件，且仅在使用 halo-theme-joe3.0 主题时才能生效，请根据实际情况使用。
+> 以上大部分为 webcomponents 组件，且仅在使用 Virelo 主题时才能生效，请根据实际情况使用。
 >
 > 组件定义文件见主题目录下的 assets/js/custom.js。
