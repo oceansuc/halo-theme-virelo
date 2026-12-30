@@ -1,18 +1,18 @@
 <!doctype html>
 <html th:lang="${#locale.toLanguageTag}" xmlns:th="http://www.thymeleaf.org">
   <th:block th:fragment="hot_category(data)">
-    <div class="joe_index__hot">
-      <div class="joe_index__title">
-        <ul class="joe_index__title-title default">
+    <div class="virelo_index__hot">
+      <div class="virelo_index__title">
+        <ul class="virelo_index__title-title default">
           <li class="item active" data-type="created">精品分类</li>
         </ul>
-        <div class="joe_index__title-notice">
+        <div class="virelo_index__title-notice">
           <a th:href="@{/categories}" target="_blank" rel="noopener noreferrer nofollow"
-            ><i class="joe-font joe-icon-application"></i>全部分类</a
+            ><i class="virelo-font virelo-icon-application"></i>全部分类</a
           >
         </div>
       </div>
-      <ul class="joe_index__hot-list hotlist">
+      <ul class="virelo_index__hot-list hotlist">
         <th:block th:each="hot_data : ${data}">
           <th:block th:switch="${hot_data.hot_category_section_type}">
             <th:block th:case="'category'">
@@ -33,7 +33,7 @@
                       class="image ls-is-cached lazyloaded"
                       th:data-src="@{/assets/img/hot_cover1.jpg}"
                       th:src="${category.spec.cover}"
-                      onerror="Joe.errorImg(this, 'HomeErrImg')"
+                      onerror="Virelo.errorImg(this, 'HomeErrImg')"
                       th:alt="${category.spec.displayName}"
                     />
                     <figcaption class="title">[[${category.spec.displayName}]]</figcaption>
@@ -56,7 +56,7 @@
                       class="image ls-is-cached lazyloaded"
                       th:data-src="@{/assets/img/hot_cover1.jpg}"
                       th:src="${custom_data.hot_custom_img}"
-                      onerror="Joe.errorImg(this, 'HomeErrImg')"
+                      onerror="Virelo.errorImg(this, 'HomeErrImg')"
                       th:alt="${category.spec.displayName}"
                     />
                     <figcaption class="title">[[${custom_data.hot_custom_title}]]</figcaption>
