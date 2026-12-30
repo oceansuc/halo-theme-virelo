@@ -15,11 +15,11 @@
         </th:block>
 
         <div
-          class="joe_container joe_main_container page-index"
+          class="virelo_container virelo_main_container page-index"
           th:classappend="|${theme.config.theme.enable_show_in_up ? 'animated showInUp':''} ${theme.config.aside.aside_position == 'left' ? 'revert':''}|"
         >
-          <div class="joe_main">
-            <div class="joe_index">
+          <div class="virelo_main">
+            <div class="virelo_index">
               <!--                      轮播图-->
               <th:block
                 th:if="${theme.config.carousel.enable_banner} and ${not #lists.isEmpty(theme.config.carousel.banner_data_group)}"
@@ -36,15 +36,15 @@
                 />
               </th:block>
 
-              <div class="joe_index__article">
-                <div class="joe_index__title">
-                  <ul class="joe_index__title-title passage-list-tabs default">
+              <div class="virelo_index__article">
+                <div class="virelo_index__title">
+                  <ul class="virelo_index__title-title passage-list-tabs default">
                     <li class="item active" data-type="1">最新文章</li>
                   </ul>
                   <th:block
                     th:if="${theme.config.social.qq_group != ''} and ${theme.config.social.qq_group != null}"
                   >
-                    <div class="joe_index__title-notice">
+                    <div class="virelo_index__title-notice">
                       <svg
                         viewBox="0 0 1024 1024"
                         xmlns="http://www.w3.org/2000/svg"
@@ -70,8 +70,8 @@
                     </div>
                   </th:block>
                 </div>
-                <div class="joe_index__list">
-                  <ul class="joe_list">
+                <div class="virelo_index__list">
+                  <ul class="virelo_list">
                     <th:block th:each="post, iteration : ${posts.items}">
                       <th:block th:replace="~{modules/macro/post_item :: post_item}" />
                     </th:block>
@@ -85,10 +85,10 @@
             </th:block>
             <th:block th:if="${posts.hasNext()} and ${theme.config.home.enable_index_list_ajax}">
               <div
-                class="joe_load_container"
+                class="virelo_load_container"
                 th:with="nextPage = ${posts.totalPages == posts.page?'':posts.nextUrl}"
               >
-                <div class="joe_load" th:data-next="@{${nextPage}}">查看更多</div>
+                <div class="virelo_load" th:data-next="@{${nextPage}}">查看更多</div>
               </div>
             </th:block>
           </div>
