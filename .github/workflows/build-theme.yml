@@ -1,0 +1,62 @@
+name: Build Halo Theme
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'templates/**'
+      - 'theme.yaml'
+      - 'settings.yaml'
+      - 'annotation-setting.yaml'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'rolldown.config.mjs'
+      - '.github/workflows/build-theme.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.26.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Halo theme package
+        run: pnpm build
+
+      - name: Verify package
+        shell: bash
+        run: |
+          set -euo pipefail
+          package="dist/theme-Virelo-1.5.0.zip"
+          test -s "$package"
+          unzip -l "$package"
+          unzip -Z1 "$package" | grep -qx 'theme.yaml'
+          unzip -Z1 "$package" | grep -qx 'settings.yaml'
+          unzip -Z1 "$package" | grep -qx 'annotation-setting.yaml'
+          unzip -Z1 "$package" | grep -qx 'templates/'
+
+      - name: Upload theme package
+        uses: actions/upload-artifact@v4
+        with:
+          name: Virelo-1.5.0
+          path: dist/theme-Virelo-1.5.0.zip
+          if-no-files-found: error
+          retention-days: 30
