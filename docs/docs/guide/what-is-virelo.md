@@ -19,7 +19,7 @@ Virelo 是一款面向 [Halo](https://www.halo.run/) 的现代化博客主题，
 
 ## 安装
 
-1. 从 [Virelo 项目仓库](https://github.com/oceansuc/halo-theme-virelo)下载主题源码。
+1. 从 [Virelo Releases](https://github.com/oceansuc/halo-theme-virelo/releases) 下载主题安装包。
 2. 进入 Halo 后台「外观 → 主题」。
 3. 通过主题安装入口上传主题包。
 4. 启用 Virelo，并进入主题设置完成初始化配置。
