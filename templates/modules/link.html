@@ -62,17 +62,17 @@
       th:href="${source_link+'/assets/css/min/theme.min.css?v='+theme.spec.version}"
     />
     <style th:inline="text">
-      #Joe .virelo_container {
+      #Virelo .virelo_container {
         max-width: [[${theme.config.basic.content_max_width + 'px'}]] !important;
       }
 
       @media (max-width: 1360px) {
-        #Joe .virelo_container {
+        #Virelo .virelo_container {
           max-width: initial !important;
         }
       }
       @media (max-width: 768px) {
-        #Joe .virelo_container {
+        #Virelo .virelo_container {
           max-width: initial !important;
         }
       }
@@ -164,7 +164,7 @@
       th:href="${theme.config.basic.waline.waline_css}"
     />
     <th:block
-      th:if="${ttheme.config.other.enable_clean_mode != true} and ${theme.config.theme.cursor_skin != 'off'}"
+      th:if="${theme.config.other.enable_clean_mode != true} and ${theme.config.theme.cursor_skin != 'off'}"
     >
       <link
         rel="stylesheet"
