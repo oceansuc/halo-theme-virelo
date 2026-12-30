@@ -2,7 +2,7 @@
 <html th:lang="${#locale.toLanguageTag}" xmlns:th="https://www.thymeleaf.org">
   <th:block th:fragment="aside">
     <aside
-      class="joe_aside"
+      class="virelo_aside"
       th:classappend="${theme.config.aside.aside_position == 'left' ? 'pos_left':''}"
     >
       <th:block th:each="aside : ${theme.config.aside.enable_outpost_aside}">
