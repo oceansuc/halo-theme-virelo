@@ -2,10 +2,10 @@
 <html th:lang="${#locale.toLanguageTag}" xmlns:th="https://www.thymeleaf.org">
   <th:block th:fragment="post_operate">
     <div
-      class="joe_detail__operate"
+      class="virelo_detail__operate"
       th:with="site_url = ${#strings.substring(site.url, #strings.length(site.url) - 1)== '/'}? ${#strings.substring(site.url,0,#strings.length(site.url) - 1)}:${site.url}"
     >
-      <div class="joe_detail__operate-tags">
+      <div class="virelo_detail__operate-tags">
         <th:block th:each="tag : ${post.tags}">
           <a th:href="${tag.status.permalink}">[[${tag.spec.displayName}]]</a>
         </th:block>
@@ -13,8 +13,8 @@
       <th:block
         th:if="${theme.config.post.enable_share} and ${#annotations.get(post, 'enable_share')}"
       >
-        <div class="joe_detail__operate-share">
-          <i class="joe-font joe-icon-share"></i>
+        <div class="virelo_detail__operate-share">
+          <i class="virelo-font virelo-icon-share"></i>
           <div class="share-icon-list">
             <th:block th:if="${theme.config.post.enable_share_link}">
               <a
