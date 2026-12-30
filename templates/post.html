@@ -319,9 +319,11 @@
             </th:block>
           </div>
 
-          <!--      <th:block th:if="${theme.config.post.enable_post_aside} and ${#annotations.getOrDefault(post, 'enable_aside', 'true')}">-->
-          <th:block th:replace="~{modules/common/aside_post :: aside_post}" />
-          <!--      </th:block>-->
+          <th:block
+            th:if="${theme.config.aside.enable_post_aside} and ${#annotations.getOrDefault(post, 'enable_aside', 'true')}"
+          >
+            <th:block th:replace="~{modules/common/aside_post :: aside_post}" />
+          </th:block>
         </div>
         <th:block th:if="${theme.config.post.enable_progress_bar}">
           <div
