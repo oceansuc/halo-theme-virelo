@@ -2,7 +2,7 @@
 const archivesContext = {
 	/* 内容折叠/展开 */
 	initExpander() {
-		$(".joe_archives-timelist .panel").on("click", function (e) {
+		$(".virelo_archives-timelist .panel").on("click", function (e) {
 			e.stopPropagation();
 			const $this = $(this);
 			const $titleHeight = $this.outerHeight();
