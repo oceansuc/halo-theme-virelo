@@ -9,16 +9,16 @@
       <div id="Joe">
         <th:block th:replace="~{modules/macro/navbar :: navbar}" />
         <div
-          class="joe_container joe_main_container page-sheet"
+          class="virelo_container virelo_main_container page-sheet"
           th:classappend="|${theme.config.theme.enable_show_in_up ? 'animated showInUp':''} ${theme.config.aside.aside_position == 'left' ? 'revert':''}|"
         >
-          <div class="joe_main">
+          <div class="virelo_main">
             <div
-              class="joe_detail"
+              class="virelo_detail"
               th:with="contributor = ${contributorFinder.getContributor(singlePage.status.contributors[0])}"
             >
               <h1
-                class="joe_detail__title"
+                class="virelo_detail__title"
                 th:classappend="${theme.config.post.enable_title_shadow ? 'txt-shadow':''}"
               >
                 [[${singlePage.spec.title}]]
@@ -26,8 +26,8 @@
               <th:block
                 th:if="${theme.config.post.enable_page_meta} and ${#annotations.getOrDefault(singlePage, 'enable_page_meta', 'true')}"
               >
-                <div class="joe_detail__count">
-                  <div class="joe_detail__count-information">
+                <div class="virelo_detail__count">
+                  <div class="virelo_detail__count-information">
                     <img
                       width="35"
                       height="35"
@@ -35,7 +35,7 @@
                       th:src="${theme.config.blogger.lazyload_avatar}"
                       th:data-src="${contributor.avatar}"
                       th:alt="${contributor.displayName}"
-                      onerror="Joe.errorImg(this, 'ErrAvatarImg')"
+                      onerror="Virelo.errorImg(this, 'ErrAvatarImg')"
                     />
                     <div class="meta">
                       <div class="author">
@@ -73,13 +73,13 @@
                           th:if="${#annotations.getOrDefault(singlePage, 'enable_collect_check', 'true')} and ${theme.config.other.check_baidu_collect}"
                         >
                           <span class="line">/</span>
-                          <span class="text" id="joe_baidu_record">正在检测是否收录...</span>
+                          <span class="text" id="virelo_baidu_record">正在检测是否收录...</span>
                         </th:block>
                       </div>
                     </div>
                   </div>
                   <time
-                    class="joe_detail__count-created"
+                    class="virelo_detail__count-created"
                     th:datetime="${#dates.format(singlePage.status.lastModifyTime,'MM/dd')}"
                     >[[${#dates.format(singlePage.status.lastModifyTime,'MM/dd')}]]</time
                   >
@@ -87,7 +87,7 @@
               </th:block>
 
               <article
-                th:class="'joe_detail__article animated fadeIn '+${#annotations.getOrDefault(singlePage, 'img_align', 'center')+'-img'}"
+                th:class="'virelo_detail__article animated fadeIn '+${#annotations.getOrDefault(singlePage, 'img_align', 'center')+'-img'}"
                 th:classappend="|${(#annotations.getOrDefault(singlePage, 'enable_read_limit', 'false') == 'true' && (#authentication.name == 'anonymousUser' || contributor.name != #authentication.name)) ? 'limited': ''} ${(#annotations.getOrDefault(singlePage, 'enable_copy', 'true') == 'false' or theme.config.post.enable_copy != true) ? 'uncopy' : ''} ${theme.config.post.enable_indent ? 'indent':''} ${(theme.config.code_block.enable_code_line_number == true and theme.config.code_block.enable_code_newline !=true) ? 'line-numbers':''} ${theme.config.code_block.enable_single_code_select == true ? 'single_code_select': ''}|"
               >
                 <div id="singlePage-inner">
@@ -99,9 +99,9 @@
                   <th:block
                     th:if="${#annotations.getOrDefault(singlePage, 'use_raw_content', 'false') =='true'}"
                   >
-                    <joe-raw-content>
+                    <virelo-raw-content>
                       <div id="_raw">[[${singlePage.content.content}]]</div>
-                    </joe-raw-content>
+                    </virelo-raw-content>
                   </th:block>
                 </div>
                 <th:block
@@ -109,26 +109,26 @@
                   th:with="authenticationDisplayName=${#authentication.name == 'anonymousUser' ? '游客' : contributorFinder.getContributor(#authentication.name).displayName}"
                 >
                   >
-                  <joe-read-limited
+                  <virelo-read-limited
                     th:username="${#authentication.name}"
                     th:display-name="${authenticationDisplayName}"
                     th:comment-name="${singlePage.metadata.name}"
                     th:comment-kind="SinglePage"
                     th:comment-plugin="${(theme.config.basic.comment_option == 'default' || #strings.trim(theme.config.basic.waline.waline_serverURL) =='') ? 'CommentWidgetPlugin' : 'WalinePlugin'}"
-                  ></joe-read-limited>
+                  ></virelo-read-limited>
                 </th:block>
               </article>
             </div>
             <th:block
               th:if="${theme.config.other.enable_clean_mode != true} and ${theme.config.post.enable_comment}"
             >
-              <div class="joe_comment">
+              <div class="virelo_comment">
                 <th:block
                   th:if="${#annotations.getOrDefault(singlePage, 'enable_comment', 'true') != 'true'}"
                 >
-                  <div class="joe_comment__close">
+                  <div class="virelo_comment__close">
                     <svg
-                      class="joe_comment__close-icon"
+                      class="virelo_comment__close-icon"
                       viewBox="0 0 1024 1024"
                       xmlns="http://www.w3.org/2000/svg"
                       width="18"
@@ -153,10 +153,10 @@
             <th:block
               th:if="${theme.config.other.enable_clean_mode == true} or ${theme.config.post.enable_comment !=true}"
             >
-              <div class="joe_comment">
-                <div class="joe_comment__close">
+              <div class="virelo_comment">
+                <div class="virelo_comment__close">
                   <svg
-                    class="joe_comment__close-icon"
+                    class="virelo_comment__close-icon"
                     viewBox="0 0 1024 1024"
                     xmlns="http://www.w3.org/2000/svg"
                     width="18"
