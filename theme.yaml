@@ -1,20 +1,21 @@
 apiVersion: theme.halo.run/v1alpha1
 kind: Theme
 metadata:
+  # Keep the original internal identifier for compatibility with existing installations.
   name: theme-Joe3
   annotations:
-    # Add supports for Halo App Store
-    # https://www.halo.run/store/apps/app-ZxiPb
+    # Original Halo App Store identifier retained as upstream metadata.
     'store.halo.run/app-id': 'app-ZxiPb'
 spec:
-  displayName: Theme Joe3
+  displayName: Virelo
   author:
-    name: Jiewenhuang
-    website: 'https://www.jiewen.run'
-  description: Halo 2.0主题 Joe3
-  logo: 'https://wmimg.com/i/70/2023/08/64d3c41d5bde2.webp'
-  homepage: 'https://www.jiewen.run'
-  repo: 'https://github.com/jiewenhuang/halo-theme-joe3.0'
+    name: Oceansuc
+    website: 'https://github.com/oceansuc'
+  description: Virelo — a modern, responsive Halo blog theme, independently maintained by Oceansuc.
+  logo: 'https://raw.githubusercontent.com/oceansuc/halo-theme-virelo/main/templates/assets/img/virelo-logo.svg'
+  homepage: 'https://github.com/oceansuc/halo-theme-virelo'
+  repo: 'https://github.com/oceansuc/halo-theme-virelo'
+  # Preserve these internal names to avoid breaking existing theme settings.
   settingName: 'theme-Joe-setting'
   configMapName: 'theme-Joe-configMap'
   version: '1.5.0'
