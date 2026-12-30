@@ -68,7 +68,7 @@
         }
       };
       initThemeMode();
-      window.Joe = {
+      window.Virelo = {
         BASE_API: '',
         isMobile: /windows phone|iphone|android/gi.test(window.navigator.userAgent),
         bloggerGenerateAvatarOpts: (function () {
@@ -131,10 +131,10 @@
               ) {
                 if (target.dataset.textAvatar || target.getAttribute('alt')) {
                   generatedTextAvatar = target.dataset.textAvatar || target.getAttribute('alt');
-                  generatedTextAvatarBase64 = Joe.generateTextAvatarImage(generatedTextAvatar);
+                  generatedTextAvatarBase64 = Virelo.generateTextAvatarImage(generatedTextAvatar);
                   src = generatedTextAvatarBase64;
                 } else {
-                  src = '/themes/theme-Joe3/assets/img/default_links_logo.png';
+                  src = '/themes/theme-Virelo/assets/img/default_links_logo.png';
                 }
               }
               break;
@@ -149,22 +149,22 @@
               ) {
                 if (target.dataset.textAvatar || target.getAttribute('alt')) {
                   generatedTextAvatar = target.dataset.textAvatar || target.getAttribute('alt');
-                  generatedTextAvatarBase64 = Joe.generateTextAvatarImage(generatedTextAvatar);
+                  generatedTextAvatarBase64 = Virelo.generateTextAvatarImage(generatedTextAvatar);
                   src = generatedTextAvatarBase64;
                 } else {
-                  src = '/themes/theme-Joe3/assets/img/peeps-avatar.png';
+                  src = '/themes/theme-Virelo/assets/img/peeps-avatar.png';
                 }
               }
               break;
             }
             case 'LoadFailedImg': {
               // 如果 src 是 LoadFailedImg 则使用加载失败的图片
-              src = target.dataset.errSrc || '/themes/theme-Joe3/assets/img/img_load_failed.jpg';
+              src = target.dataset.errSrc || '/themes/theme-Virelo/assets/img/img_load_failed.jpg';
               break;
             }
           }
 
-          const nowSrc = src || target.dataset.errSrc || '/themes/theme-Joe3/assets/img/virelo-mark.svg';
+          const nowSrc = src || target.dataset.errSrc || '/themes/theme-Virelo/assets/img/virelo-mark.svg';
           if (targetSrc === nowSrc) return;
 
           if (
@@ -221,10 +221,10 @@
               if (!src || src === targetSrc) {
                 if (target.dataset.textAvatar || target.getAttribute('alt')) {
                   generatedTextAvatar = target.dataset.textAvatar || target.getAttribute('alt');
-                  generatedTextAvatarBase64 = Joe.generateTextAvatarImage(generatedTextAvatar);
+                  generatedTextAvatarBase64 = Virelo.generateTextAvatarImage(generatedTextAvatar);
                   src = generatedTextAvatarBase64;
                 } else {
-                  src = '/themes/theme-Joe3/assets/img/default_links_logo.png';
+                  src = '/themes/theme-Virelo/assets/img/default_links_logo.png';
                 }
               }
               break;
@@ -236,10 +236,10 @@
                 if (target.dataset.textAvatar || target.getAttribute('alt')) {
                   generatedTextAvatar = target.dataset.textAvatar || target.getAttribute('alt');
                   target.setAttribute('data-generated-text-avatar', generatedTextAvatar);
-                  generatedTextAvatarBase64 = Joe.generateTextAvatarImage(generatedTextAvatar);
+                  generatedTextAvatarBase64 = Virelo.generateTextAvatarImage(generatedTextAvatar);
                   src = generatedTextAvatarBase64;
                 } else {
-                  src = '/themes/theme-Joe3/assets/img/peeps-avatar.png';
+                  src = '/themes/theme-Virelo/assets/img/peeps-avatar.png';
                 }
               }
               break;
@@ -247,7 +247,7 @@
           }
 
           const nowSrc =
-            src || target.dataset.replaceSrc || '/themes/theme-Joe3/assets/img/virelo-mark.svg';
+            src || target.dataset.replaceSrc || '/themes/theme-Virelo/assets/img/virelo-mark.svg';
           if (targetSrc === nowSrc) return;
 
           if (
@@ -269,7 +269,7 @@
           const generatedEles = document.querySelectorAll('img[data-generated-text-avatar]');
           generatedEles.forEach(function (ele) {
             const generatedTextAvatar = ele.getAttribute('data-generated-text-avatar');
-            const generatedTextAvatarBase64 = Joe.generateTextAvatarImage(generatedTextAvatar);
+            const generatedTextAvatarBase64 = Virelo.generateTextAvatarImage(generatedTextAvatar);
             ele.setAttribute('src', generatedTextAvatarBase64);
           });
         },
@@ -287,7 +287,7 @@
         },
         // 生成随机颜色的文字性头像
         generateTextAvatarImage: function (text, opts) {
-          opts = Object.assign({}, Joe.bloggerGenerateAvatarOpts, opts || {});
+          opts = Object.assign({}, Virelo.bloggerGenerateAvatarOpts, opts || {});
           opts.fontSize = opts.fontSize || 50;
           opts.font = opts.font || 'Great Vibes';
           opts.canvasRadius = opts.canvasWidth || 1.5 * opts.fontSize;
@@ -346,8 +346,8 @@
               canvas.height / 2,
               canvas.width / 2
             );
-            gradient.addColorStop(0, Joe.getRandomColor(0.7));
-            gradient.addColorStop(1, Joe.getRandomColor(0.7));
+            gradient.addColorStop(0, Virelo.getRandomColor(0.7));
+            gradient.addColorStop(1, Virelo.getRandomColor(0.7));
 
             // 绘制渐变背景
             ctx.fillStyle = gradient;
@@ -365,8 +365,8 @@
           } else if (opts.useTextGradient) {
             // 生成文字的线性渐变
             const textGradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-            textGradient.addColorStop(0, Joe.getRandomColor(0.9)); // 文字的渐变色
-            textGradient.addColorStop(1, Joe.getRandomColor(0.9)); // 文字的渐变色
+            textGradient.addColorStop(0, Virelo.getRandomColor(0.9)); // 文字的渐变色
+            textGradient.addColorStop(1, Virelo.getRandomColor(0.9)); // 文字的渐变色
             ctx.fillStyle = textGradient;
           } else if (opts.bgColor) {
             // 设置了背景色，但是没有设置文字颜色，则需要设置默认文字颜色为黑色，防止文字颜色和背景色一致【注；背景色为渐变色，文字能显示出来，因此不需要设置文字颜色】
@@ -386,7 +386,7 @@
       };
       ThemeConfig.enable_console_theme &&
         console.log(
-          '%cTheme By  Jiewen' + ' | 版本 V' + ThemeConfig.version,
+          '%cVirelo Theme' + ' | 版本 V' + ThemeConfig.version,
           'padding: 8px 15px;color:#fff;background: linear-gradient(270deg, #986fee, #8695e6, #68b7dd, #18d7d3);border-radius: 0 15px 0 15px;'
         );
     </script>
