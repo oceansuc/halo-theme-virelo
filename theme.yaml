@@ -1,20 +1,19 @@
 apiVersion: theme.halo.run/v1alpha1
 kind: Theme
 metadata:
-  # Keep the original internal identifier for compatibility with existing installations.
-  name: theme-Joe3
+  # Virelo uses an independent Halo theme identity.
+  name: theme-Virelo
 spec:
   displayName: Virelo
   author:
     name: Oceansuc
     website: 'https://github.com/oceansuc'
-  description: Virelo — a modern, responsive Halo blog theme, independently maintained by Oceansuc.
+  description: Virelo — 一款现代、简洁且响应式的 Halo 博客主题。
   logo: 'https://raw.githubusercontent.com/oceansuc/halo-theme-virelo/main/templates/assets/img/virelo-logo.svg'
   homepage: 'https://github.com/oceansuc/halo-theme-virelo'
   repo: 'https://github.com/oceansuc/halo-theme-virelo'
-  # Preserve these internal names to avoid breaking existing theme settings.
-  settingName: 'theme-Joe-setting'
-  configMapName: 'theme-Joe-configMap'
+  settingName: 'theme-Virelo-setting'
+  configMapName: 'theme-Virelo-configMap'
   version: '1.5.0'
   requires: '>=2.22.2'
   customTemplates:
