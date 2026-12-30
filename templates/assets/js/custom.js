@@ -5,16 +5,16 @@ function getChildren(el, className) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-	$(".joe_detail__article p:empty").remove();
+	$(".virelo_detail__article p:empty").remove();
 
 	customElements.define(
-		"joe-mtitle",
-		class JoeMtitle extends HTMLElement {
+		"virelo-mtitle",
+		class VireloMtitle extends HTMLElement {
 			constructor() {
 				super();
 				this.innerHTML = `
-				<span class="joe_mtitle">
-					<span class="joe_mtitle__text">
+				<span class="virelo_mtitle">
+					<span class="virelo_mtitle__text">
 						${this.getAttribute("title") || "默认标题"}
 					</span>
 				</span>
@@ -24,8 +24,8 @@ document.addEventListener("DOMContentLoaded", () => {
 	);
 
 	// customElements.define(
-	// 	"joe-pdf",
-	// 	class JoePdf extends HTMLElement {
+	// 	"virelo-pdf",
+	// 	class VireloPdf extends HTMLElement {
 	// 		constructor() {
 	// 			super();
 	// 			this.options = {
@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
 	// 		render() {
 	// 			if (!this.options.src) return (this.innerHTML = "pdf地址未填写！");
 	// 			this.innerHTML = `
-	// 			<div class="joe_pdf">
+	// 			<div class="virelo_pdf">
 	//         <iframe src="${ThemeConfig.BASE_RES_URL}/source/lib/pdfjs/web/viewer.html?file=${this.options.src}" style="width:${this.options.width};height:${this.options.height}"></iframe>
 	//       </div>`;
 	// 		}
@@ -46,8 +46,8 @@ document.addEventListener("DOMContentLoaded", () => {
 	// );
 
 	customElements.define(
-		"joe-mp3",
-		class JoeMp3 extends HTMLElement {
+		"virelo-mp3",
+		class VireloMp3 extends HTMLElement {
 			constructor() {
 				super();
 				this.options = {
@@ -80,8 +80,8 @@ document.addEventListener("DOMContentLoaded", () => {
 	);
 
 	customElements.define(
-		"joe-music",
-		class JoeMusic extends HTMLElement {
+		"virelo-music",
+		class VireloMusic extends HTMLElement {
 			constructor() {
 				super();
 				this.options = {
@@ -113,8 +113,8 @@ document.addEventListener("DOMContentLoaded", () => {
 	);
 
 	customElements.define(
-		"joe-mlist",
-		class JoeMlist extends HTMLElement {
+		"virelo-mlist",
+		class VireloMlist extends HTMLElement {
 			constructor() {
 				super();
 				this.options = {
@@ -146,8 +146,8 @@ document.addEventListener("DOMContentLoaded", () => {
 	);
 
 	customElements.define(
-		"joe-abtn",
-		class JoeAbtn extends HTMLElement {
+		"virelo-abtn",
+		class VireloAbtn extends HTMLElement {
 			constructor() {
 				super();
 				this.options = {
@@ -158,11 +158,11 @@ document.addEventListener("DOMContentLoaded", () => {
 					content: this.getAttribute("content") || "多彩按钮",
 				};
 				this.innerHTML = `
-                    <a class="joe_abtn" style="background: ${this.options.color}; border-radius: ${this.options.radius}" href="${this.options.href}" target="_blank" rel="noopener noreferrer nofollow">
-                        <span class="joe_abtn__icon">
+                    <a class="virelo_abtn" style="background: ${this.options.color}; border-radius: ${this.options.radius}" href="${this.options.href}" target="_blank" rel="noopener noreferrer nofollow">
+                        <span class="virelo_abtn__icon">
                             <i class="${this.options.icon} fa"></i>
                         </span>
-                        <span class="joe_abtn__content">
+                        <span class="virelo_abtn__content">
                             ${this.options.content}
                         </span>
                     </a>
@@ -172,8 +172,8 @@ document.addEventListener("DOMContentLoaded", () => {
 	);
 
 	customElements.define(
-		"joe-anote",
-		class JoeAnote extends HTMLElement {
+		"virelo-anote",
+		class VireloAnote extends HTMLElement {
 			constructor() {
 				super();
 				this.options = {
@@ -187,11 +187,11 @@ document.addEventListener("DOMContentLoaded", () => {
 					content: this.getAttribute("content") || "标签按钮",
 				};
 				this.innerHTML = `
-					<a class="joe_anote ${this.options.type}" href="${this.options.href}" target="_blank" rel="noopener noreferrer nofollow">
-						<span class="joe_anote__icon">
+					<a class="virelo_anote ${this.options.type}" href="${this.options.href}" target="_blank" rel="noopener noreferrer nofollow">
+						<span class="virelo_anote__icon">
 							<i class="fa ${this.options.icon}"></i>
 						</span>
-						<span class="joe_anote__content">
+						<span class="virelo_anote__content">
 							${this.options.content}
 						</span>
 					</a>
@@ -201,22 +201,22 @@ document.addEventListener("DOMContentLoaded", () => {
 	);
 
 	customElements.define(
-		"joe-dotted",
-		class JoeDotted extends HTMLElement {
+		"virelo-dotted",
+		class VireloDotted extends HTMLElement {
 			constructor() {
 				super();
 				this.startColor = this.getAttribute("startColor") || "#ff6c6c";
 				this.endColor = this.getAttribute("endColor") || "#1989fa";
 				this.innerHTML = `
-					<span class="joe_dotted" style="background-image: repeating-linear-gradient(-45deg, ${this.startColor} 0, ${this.startColor} 20%, transparent 0, transparent 25%, ${this.endColor} 0, ${this.endColor} 45%, transparent 0, transparent 50%)"></span>
+					<span class="virelo_dotted" style="background-image: repeating-linear-gradient(-45deg, ${this.startColor} 0, ${this.startColor} 20%, transparent 0, transparent 25%, ${this.endColor} 0, ${this.endColor} 45%, transparent 0, transparent 50%)"></span>
 				`;
 			}
 		}
 	);
 
 	customElements.define(
-		"joe-cloud",
-		class JoeCloud extends HTMLElement {
+		"virelo-cloud",
+		class VireloCloud extends HTMLElement {
 			constructor() {
 				super();
 				this.options = {
@@ -238,17 +238,17 @@ document.addEventListener("DOMContentLoaded", () => {
 					ad: "阿里云盘",
 				};
 				this.innerHTML = `
-					<span class="joe_cloud">
-						<div class="joe_cloud__logo _${this.options.type}"></div>
-						<div class="joe_cloud__describe">
-							<div class="joe_cloud__describe-title">${this.options.title}</div>
-							<div class="joe_cloud__describe-type">来源：${
+					<span class="virelo_cloud">
+						<div class="virelo_cloud__logo _${this.options.type}"></div>
+						<div class="virelo_cloud__describe">
+							<div class="virelo_cloud__describe-title">${this.options.title}</div>
+							<div class="virelo_cloud__describe-type">来源：${
 	type[this.options.type] || "默认网盘"
 }${
 	this.options.password ? " | 提取码：" + this.options.password : ""
 }</div>
 						</div>
-						<a class="joe_cloud__btn" href="${
+						<a class="virelo_cloud__btn" href="${
 	this.options.url
 }" target="_blank" rel="noopener noreferrer nofollow">
 							<i class="fa fa-download"></i>
@@ -261,8 +261,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 	customElements.define(
-		"joe-read-limited",
-		class JoeReadLimited extends HTMLElement {
+		"virelo-read-limited",
+		class VireloReadLimited extends HTMLElement {
 			constructor() {
 				super();
 				this.options = {
@@ -272,7 +272,7 @@ document.addEventListener("DOMContentLoaded", () => {
 					commentKind: this.getAttribute("comment-kind"),
 					commentPlugin: this.getAttribute("comment-plugin"), // 'CommentWidgetPlugin' | 'WalinePlugin'
 				}
-				console.log('JoeReadLimited options:', this.options)
+				console.log('VireloReadLimited options:', this.options)
 
 				this.isUserCommented = false; // 是否已经评论过
 				this.render();
@@ -284,7 +284,7 @@ document.addEventListener("DOMContentLoaded", () => {
 					} else if (this.options.commentPlugin === 'WalinePlugin') { // waline 插件
 						this.walineCheckComment();
 					} else {
-						console.warn('JoeReadLimited 评论插件未实现或不可用，不检查评论！');
+						console.warn('VireloReadLimited 评论插件未实现或不可用，不检查评论！');
 					}
 				}
 			}
@@ -304,7 +304,7 @@ document.addEventListener("DOMContentLoaded", () => {
 					if (!window._commentWidgetPluginFetch)
 						window._commentWidgetPluginFetch = window.fetch;
 
-					console.log('JoeReadLimited 覆盖 commentWidgetPlugin fetch 请求 ajax 方法！')
+					console.log('VireloReadLimited 覆盖 commentWidgetPlugin fetch 请求 ajax 方法！')
 					window.fetch = (url, options, ...args) => {
 						const pro = window._commentWidgetPluginFetch(url, options, ...args);
 						if (pro && typeof pro === 'object' && typeof pro.then === 'function') {
@@ -313,7 +313,7 @@ document.addEventListener("DOMContentLoaded", () => {
 									url === '/apis/api.halo.run/v1alpha1/comments' && options.method === 'POST'
 									&& res.ok && this.options.username !== 'anonymousUser' && !this.isUserCommented
 								) { // 提交评论，则说明用户已经评论了，注意：这里不能使用 res.json，否则会报错
-									console.log('JoeReadLimited commentWidgetPlugin 拦截到用户评论，不再检查评论！');
+									console.log('VireloReadLimited commentWidgetPlugin 拦截到用户评论，不再检查评论！');
 									this.removeReadLimited();
 								}
 
@@ -341,14 +341,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
 			runIntervalTask() {
 				if (this.options.username === 'anonymousUser') {
-					console.log('JoeReadLimited 匿名用户，不检查评论！');
+					console.log('VireloReadLimited 匿名用户，不检查评论！');
 					this.checkTimer && clearInterval(this.checkTimer);
 					this.checkTimer = null;
 					return;
 				}
 
 				if (this.isUserCommented) {
-					console.log('JoeReadLimited 已经评论过，不再检查评论！')
+					console.log('VireloReadLimited 已经评论过，不再检查评论！')
 					this.removeReadLimited();
 					return;
 				}
@@ -361,14 +361,14 @@ document.addEventListener("DOMContentLoaded", () => {
 					this.checking = false;
 
 					if (isFinduserComment === null) {
-						console.log('JoeReadLimited 评论查找功能未实现或不可用，不再检查评论！');
+						console.log('VireloReadLimited 评论查找功能未实现或不可用，不再检查评论！');
 						this.checkTimer && clearInterval(this.checkTimer);
 						this.checkTimer = null;
 						return;
 					}
 
 					if (isFinduserComment) {
-						console.log('JoeReadLimited 找到评论，不再检查评论！')
+						console.log('VireloReadLimited 找到评论，不再检查评论！')
 						this.isUserCommented = true;
 						this.removeReadLimited();
 						return;
@@ -382,12 +382,12 @@ document.addEventListener("DOMContentLoaded", () => {
 				this.isUserCommented = true;
 				this.checkTimer && clearInterval(this.checkTimer);
 				this.checkTimer = null;
-				$('.joe_read_limited').hide();
-				$('.joe_detail__article.limited').removeClass('limited');
+				$('.virelo_read_limited').hide();
+				$('.virelo_detail__article.limited').removeClass('limited');
 
 				// 恢复 commentWidgetPlugin fetch 请求 ajax 方法
 				if (window._commentWidgetPluginFetch) {
-					console.log('JoeReadLimited 恢复 commentWidgetPlugin fetch 请求 ajax 方法！')
+					console.log('VireloReadLimited 恢复 commentWidgetPlugin fetch 请求 ajax 方法！')
 					window.fetch = window._commentWidgetPluginFetch;
 					delete window._commentWidgetPluginFetch;
 				}
@@ -468,19 +468,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
 			render() {
 				this.innerHTML =
-          			`<div class="joe_read_limited" data-username="${this.options.username}" data-display-name="${this.options.displayName}" data-comment-name="${this.options.commentName}" data-comment-kind="${this.options.commentKind}">
-						<p><i class="joe-font joe-icon-locker" style="color:#f5840d;"></i>
+          			`<div class="virelo_read_limited" data-username="${this.options.username}" data-display-name="${this.options.displayName}" data-comment-name="${this.options.commentName}" data-comment-kind="${this.options.commentKind}">
+						<p><i class="virelo-font virelo-icon-locker" style="color:#f5840d;"></i>
 						${
 							this.options.username === 'anonymousUser' ? 
-							'&nbsp;此处内容仅 <span class="joe_read_limited__button need-login">登陆后评论</span> 后可见' :
-							'&nbsp;'+(this.options.displayName)+' 您已登陆，此处内容仅 <span class="joe_read_limited__button logined">评论</span> 后可见'
+							'&nbsp;此处内容仅 <span class="virelo_read_limited__button need-login">登陆后评论</span> 后可见' :
+							'&nbsp;'+(this.options.displayName)+' 您已登陆，此处内容仅 <span class="virelo_read_limited__button logined">评论</span> 后可见'
 						}
 						</p>
 					</div>`;
-				this.$button = this.querySelector(".joe_read_limited__button");
-				const $comment = document.querySelector(".joe_comment");
-				const $header = document.querySelector(".joe_header");
-				const postID = $(".joe_detail").attr("data-cid");
+				this.$button = this.querySelector(".virelo_read_limited__button");
+				const $comment = document.querySelector(".virelo_comment");
+				const $header = document.querySelector(".virelo_header");
+				const postID = $(".virelo_detail").attr("data-cid");
 				console.log(postID)
 				if (!$comment || !$header) return;
 				this.$button.addEventListener("click", (e) => {
@@ -491,7 +491,7 @@ document.addEventListener("DOMContentLoaded", () => {
 					}
 
 					if (this.options.username === 'anonymousUser') {
-						console.log('JoeReadLimited 匿名用户，跳转到登录页面！')
+						console.log('VireloReadLimited 匿名用户，跳转到登录页面！')
 						window.location.href='/console/login?redirect_uri='+window.location.href;
 						return
 					}
@@ -510,8 +510,8 @@ document.addEventListener("DOMContentLoaded", () => {
 	);
 
 	customElements.define(
-		"joe-card-default",
-		class JoeCardDefault extends HTMLElement {
+		"virelo-card-default",
+		class VireloCardDefault extends HTMLElement {
 			constructor() {
 				super();
 				const _temp = getChildren(this, "_temp");
@@ -523,9 +523,9 @@ document.addEventListener("DOMContentLoaded", () => {
             "卡片内容",
 				};
 				const htmlStr = `
-				<div class="joe_card__default" style="width: ${this.options.width}">
-					<div class="joe_card__default-title">${this.options.label}</div>
-					<div class="joe_card__default-content">${this.options.content}</div>
+				<div class="virelo_card__default" style="width: ${this.options.width}">
+					<div class="virelo_card__default-title">${this.options.label}</div>
+					<div class="virelo_card__default-content">${this.options.content}</div>
 				</div>
 			`;
 				if (getChildren(this, "_content")) {
@@ -542,8 +542,8 @@ document.addEventListener("DOMContentLoaded", () => {
 	);
 
 	customElements.define(
-		"joe-message",
-		class JoeMessage extends HTMLElement {
+		"virelo-message",
+		class VireloMessage extends HTMLElement {
 			constructor() {
 				super();
 				this.options = {
@@ -555,9 +555,9 @@ document.addEventListener("DOMContentLoaded", () => {
 					content: this.getAttribute("content") || "消息内容",
 				};
 				this.innerHTML = `
-					<span class="joe_message ${this.options.type}">
-						<span class="joe_message__icon"></span>
-						<span class="joe_message__content">${this.options.content}</span>
+					<span class="virelo_message ${this.options.type}">
+						<span class="virelo_message__icon"></span>
+						<span class="virelo_message__content">${this.options.content}</span>
 					</span>
 				`;
 			}
@@ -565,8 +565,8 @@ document.addEventListener("DOMContentLoaded", () => {
 	);
 
 	customElements.define(
-		"joe-progress",
-		class JoeProgress extends HTMLElement {
+		"virelo-progress",
+		class VireloProgress extends HTMLElement {
 			constructor() {
 				super();
 				this.options = {
@@ -576,11 +576,11 @@ document.addEventListener("DOMContentLoaded", () => {
 					color: this.getAttribute("color") || "#ff6c6c",
 				};
 				this.innerHTML = `
-				<span class="joe_progress">
-					<div class="joe_progress__strip">
-						<div class="joe_progress__strip-percent" style="width: ${this.options.percentage}; background: ${this.options.color};"></div>
+				<span class="virelo_progress">
+					<div class="virelo_progress__strip">
+						<div class="virelo_progress__strip-percent" style="width: ${this.options.percentage}; background: ${this.options.color};"></div>
 					</div>
-					<div class="joe_progress__percentage">${this.options.percentage}</div>
+					<div class="virelo_progress__percentage">${this.options.percentage}</div>
 				</span>
 			`;
 			}
@@ -588,8 +588,8 @@ document.addEventListener("DOMContentLoaded", () => {
 	);
 
 	customElements.define(
-		"joe-callout",
-		class JoeCallout extends HTMLElement {
+		"virelo-callout",
+		class VireloCallout extends HTMLElement {
 			constructor() {
 				super();
 				const _temp = getChildren(this, "_temp");
@@ -600,7 +600,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "标注内容",
 				};
 				const htmlStr = `
-					<div class="joe_callout" style="border-left-color: ${this.options.color};">
+					<div class="virelo_callout" style="border-left-color: ${this.options.color};">
 						${this.options.content}
 					</div>
 				`;
@@ -618,8 +618,8 @@ document.addEventListener("DOMContentLoaded", () => {
 	);
 
 	customElements.define(
-		"joe-card-describe",
-		class JoeCardDescribe extends HTMLElement {
+		"virelo-card-describe",
+		class VireloCardDescribe extends HTMLElement {
 			constructor() {
 				super();
 				const _temp = getChildren(this, "_temp");
@@ -630,9 +630,9 @@ document.addEventListener("DOMContentLoaded", () => {
             "卡片内容",
 				};
 				const htmlStr = `
-					<div class="joe_card__describe">
-						<div class="joe_card__describe-title">${this.options.title}</div>
-						<div class="joe_card__describe-content">${this.options.content}</div>
+					<div class="virelo_card__describe">
+						<div class="virelo_card__describe-title">${this.options.title}</div>
+						<div class="virelo_card__describe-content">${this.options.content}</div>
 					</div>
 				`;
 				if (getChildren(this, "_content")) {
@@ -649,8 +649,8 @@ document.addEventListener("DOMContentLoaded", () => {
 	);
 
 	customElements.define(
-		"joe-card-list",
-		class JoeCardList extends HTMLElement {
+		"virelo-card-list",
+		class VireloCardList extends HTMLElement {
 			constructor() {
 				super();
 				const _temp = getChildren(this, "_temp");
@@ -659,12 +659,12 @@ document.addEventListener("DOMContentLoaded", () => {
 				_innerHTML.replace(
 					/{card-list-item}([\s\S]*?){\/card-list-item}/g,
 					function ($0, $1) {
-						content += `<div class="joe_card__list-item">${$1
+						content += `<div class="virelo_card__list-item">${$1
 							.trim()
 							.replace(/^(<br>)|(<br>)$/g, "")}</div>`;
 					}
 				);
-				let htmlStr = `<div class="joe_card__list">${content}</div>`;
+				let htmlStr = `<div class="virelo_card__list">${content}</div>`;
 				if (getChildren(this, "_content")) {
 					getChildren(this, "_content").innerHTML = htmlStr;
 				} else {
@@ -679,8 +679,8 @@ document.addEventListener("DOMContentLoaded", () => {
 	);
 
 	customElements.define(
-		"joe-alert",
-		class JoeAlert extends HTMLElement {
+		"virelo-alert",
+		class VireloAlert extends HTMLElement {
 			constructor() {
 				super();
 				const _temp = getChildren(this, "_temp");
@@ -695,7 +695,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "警告提示",
 				};
 				const htmlStr = `
-					<div class="joe_alert ${this.options.type}">
+					<div class="virelo_alert ${this.options.type}">
 						${this.options.content}
 					</div>
 				`;
@@ -713,8 +713,8 @@ document.addEventListener("DOMContentLoaded", () => {
 	);
 
 	customElements.define(
-		"joe-timeline",
-		class JoeTimeline extends HTMLElement {
+		"virelo-timeline",
+		class VireloTimeline extends HTMLElement {
 			constructor() {
 				super();
 				const _temp = getChildren(this, "_tpl");
@@ -724,17 +724,17 @@ document.addEventListener("DOMContentLoaded", () => {
 					/{timeline-item([^}]*)}([\s\S]*?){\/timeline-item}/g,
 					function ($0, $1, $2) {
 						content += `
-					<div class="joe_timeline__item">
-						<div class="joe_timeline__item-tail"></div>
-						<div class="joe_timeline__item-circle" ${$1}></div>
-						<div class="joe_timeline__item-content">${$2
+					<div class="virelo_timeline__item">
+						<div class="virelo_timeline__item-tail"></div>
+						<div class="virelo_timeline__item-circle" ${$1}></div>
+						<div class="virelo_timeline__item-content">${$2
 		.trim()
 		.replace(/^(<br>)|(<br>)$/g, "")}</div>
 					</div>
 				`;
 					}
 				);
-				let htmlStr = `<div class="joe_timeline">${content}</div>`;
+				let htmlStr = `<div class="virelo_timeline">${content}</div>`;
 				if (getChildren(this, "_content")) {
 					getChildren(this, "_content").innerHTML = htmlStr;
 				} else {
@@ -744,7 +744,7 @@ document.addEventListener("DOMContentLoaded", () => {
 					span.innerHTML = htmlStr;
 					this.appendChild(span);
 				}
-				this.querySelectorAll(".joe_timeline__item-circle").forEach(
+				this.querySelectorAll(".virelo_timeline__item-circle").forEach(
 					(item, index) => {
 						const color = item.getAttribute("color") || "#19be6b";
 						item.style.borderColor = color;
@@ -757,8 +757,8 @@ document.addEventListener("DOMContentLoaded", () => {
 	);
 
 	customElements.define(
-		"joe-collapse",
-		class JoeCollapse extends HTMLElement {
+		"virelo-collapse",
+		class VireloCollapse extends HTMLElement {
 			constructor() {
 				super();
 				const _temp = getChildren(this, "_temp");
@@ -768,13 +768,13 @@ document.addEventListener("DOMContentLoaded", () => {
 					/{collapse-item([^}]*)}([\s\S]*?){\/collapse-item}/g,
 					function ($0, $1, $2) {
 						content += `
-					<div class="joe_collapse__item" ${$1}>
-						<div class="joe_collapse__item-head">
-							<div class="joe_collapse__item-head--label"></div>
-							<svg class="joe_collapse__item-head--icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"><path d="M7.406 7.828L12 12.422l4.594-4.594L18 9.234l-6 6-6-6z"/></svg>
+					<div class="virelo_collapse__item" ${$1}>
+						<div class="virelo_collapse__item-head">
+							<div class="virelo_collapse__item-head--label"></div>
+							<svg class="virelo_collapse__item-head--icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"><path d="M7.406 7.828L12 12.422l4.594-4.594L18 9.234l-6 6-6-6z"/></svg>
 						</div>
-						<div class="joe_collapse__item-wrapper">
-							<div class="joe_collapse__item-wrapper--content">${$2
+						<div class="virelo_collapse__item-wrapper">
+							<div class="virelo_collapse__item-wrapper--content">${$2
 		.trim()
 		.replace(/^(<br>)|(<br>)$/g, "")}</div>
 						</div>
@@ -782,7 +782,7 @@ document.addEventListener("DOMContentLoaded", () => {
 				`;
 					}
 				);
-				let htmlStr = `<div class="joe_collapse">${content}</div>`;
+				let htmlStr = `<div class="virelo_collapse">${content}</div>`;
 				if (getChildren(this, "_content")) {
 					getChildren(this, "_content").innerHTML = htmlStr;
 				} else {
@@ -792,15 +792,15 @@ document.addEventListener("DOMContentLoaded", () => {
 					span.innerHTML = htmlStr;
 					this.appendChild(span);
 				}
-				this.querySelectorAll(".joe_collapse__item").forEach((item) => {
+				this.querySelectorAll(".virelo_collapse__item").forEach((item) => {
 					const label = item.getAttribute("label") || "折叠标题";
-					const head = getChildren(item, "joe_collapse__item-head");
-					const headLabel = getChildren(head, "joe_collapse__item-head--label");
+					const head = getChildren(item, "virelo_collapse__item-head");
+					const headLabel = getChildren(head, "virelo_collapse__item-head--label");
 					headLabel.innerHTML = label;
-					const wrapper = getChildren(item, "joe_collapse__item-wrapper");
+					const wrapper = getChildren(item, "virelo_collapse__item-wrapper");
 					const content = getChildren(
 						wrapper,
-						"joe_collapse__item-wrapper--content"
+						"virelo_collapse__item-wrapper--content"
 					);
 					const open = item.getAttribute("open");
 					if (open !== null) {
@@ -829,15 +829,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 	customElements.define(
-		"joe-dplayer",
-		class JoeDplayer extends HTMLElement {
+		"virelo-dplayer",
+		class VireloDplayer extends HTMLElement {
 			constructor() {
 				super();
 				this.options = {
 					src: this.getAttribute("src") || "",
 					player:
             this.getAttribute("player") ||
-            `${ThemeConfig.BASE_RES_URL}/assets/lib/dplayer/web/${ThemeConfig.BASE_RES_URL==='/themes/theme-Joe3'?'dplayer':'dplayer-source'}.html?url=`,
+            `${ThemeConfig.BASE_RES_URL}/assets/lib/dplayer/web/${ThemeConfig.BASE_RES_URL==='/themes/theme-Virelo'?'dplayer':'dplayer-source'}.html?url=`,
 					width: this.getAttribute("width") || "100%",
 					height: this.getAttribute("height") || "500px",
 				};
@@ -845,7 +845,7 @@ document.addEventListener("DOMContentLoaded", () => {
 			}
 			render() {
 				if (this.options.src)
-					this.innerHTML = `<iframe allowfullscreen="true" class="joe_vplayer" src="${
+					this.innerHTML = `<iframe allowfullscreen="true" class="virelo_vplayer" src="${
 						this.options.player + this.options.src
 					}" style="width:${this.options.width};height:${
 						this.options.height
@@ -856,8 +856,8 @@ document.addEventListener("DOMContentLoaded", () => {
 	);
 
 	customElements.define(
-		"joe-bilibili",
-		class JoeBilibili extends HTMLElement {
+		"virelo-bilibili",
+		class VireloBilibili extends HTMLElement {
 			constructor() {
 				super();
 				this.options = {
@@ -870,15 +870,15 @@ document.addEventListener("DOMContentLoaded", () => {
 			}
 			render() {
 				if (this.options.bvid)
-					this.innerHTML = `<iframe allowfullscreen="true" class="joe_vplayer" src="//player.bilibili.com/player.html?bvid=${this.options.bvid}&page=${this.options.page}" style="width:${this.options.width};height:${this.options.height}"></iframe>`;
+					this.innerHTML = `<iframe allowfullscreen="true" class="virelo_vplayer" src="//player.bilibili.com/player.html?bvid=${this.options.bvid}&page=${this.options.page}" style="width:${this.options.width};height:${this.options.height}"></iframe>`;
 				else this.innerHTML = "bvid未填写！";
 			}
 		}
 	);
   
 	customElements.define(
-		"joe-raw-content",
-		class JoeRawContent extends HTMLElement {
+		"virelo-raw-content",
+		class VireloRawContent extends HTMLElement {
 			constructor() {
 				super();
 				this.options = {
@@ -898,8 +898,8 @@ document.addEventListener("DOMContentLoaded", () => {
 	);
 
 	customElements.define(
-		"joe-tabs",
-		class JoeTabs extends HTMLElement {
+		"virelo-tabs",
+		class VireloTabs extends HTMLElement {
 			constructor() {
 				super();
 				const _temp = getChildren(this, "_tpl");
@@ -909,16 +909,16 @@ document.addEventListener("DOMContentLoaded", () => {
 				_innerHTML.replace(
 					/{tabs-pane([^}]*)}([\s\S]*?){\/tabs-pane}/g,
 					function ($0, $1, $2) {
-						navs += `<div class="joe_tabs__head-item" label="${$1}"></div>`;
-						contents += `<div style="display: none" class="joe_tabs__body-item" label="${$1}">${$2
+						navs += `<div class="virelo_tabs__head-item" label="${$1}"></div>`;
+						contents += `<div style="display: none" class="virelo_tabs__body-item" label="${$1}">${$2
 							.trim()
 							.replace(/^(<br>)|(<br>)$/g, "")}</div>`;
 					}
 				);
 				let htmlStr = `
-                <div class="joe_tabs">
-                    <div class="joe_tabs__head">${navs}</div>
-                    <div class="joe_tabs__body">${contents}</div>
+                <div class="virelo_tabs">
+                    <div class="virelo_tabs__head">${navs}</div>
+                    <div class="virelo_tabs__body">${contents}</div>
                 </div>
             `;
 				if (getChildren(this, "_content")) {
@@ -930,20 +930,20 @@ document.addEventListener("DOMContentLoaded", () => {
 					span.innerHTML = htmlStr;
 					this.appendChild(span);
 				}
-				this.querySelectorAll(".joe_tabs__head-item").forEach((item, index) => {
+				this.querySelectorAll(".virelo_tabs__head-item").forEach((item, index) => {
 					const label = item.getAttribute("label");
 					item.innerHTML = label;
 					item.addEventListener("click", (e) => {
 						e.stopPropagation();
-						this.querySelectorAll(".joe_tabs__head-item").forEach((_item) =>
+						this.querySelectorAll(".virelo_tabs__head-item").forEach((_item) =>
 							_item.classList.remove("active")
 						);
-						this.querySelectorAll(".joe_tabs__body-item").forEach(
+						this.querySelectorAll(".virelo_tabs__body-item").forEach(
 							(_item) => (_item.style.display = "none")
 						);
-						if (this.querySelector(`.joe_tabs__body-item[label="${label}"]`)) {
+						if (this.querySelector(`.virelo_tabs__body-item[label="${label}"]`)) {
 							this.querySelector(
-								`.joe_tabs__body-item[label="${label}"]`
+								`.virelo_tabs__body-item[label="${label}"]`
 							).style.display = "block";
 						}
 						item.classList.add("active");
@@ -957,8 +957,8 @@ document.addEventListener("DOMContentLoaded", () => {
 	);
 
 	customElements.define(
-		"joe-gird",
-		class JoeGird extends HTMLElement {
+		"virelo-gird",
+		class VireloGird extends HTMLElement {
 			constructor() {
 				super();
 				this.options = {
@@ -977,12 +977,12 @@ document.addEventListener("DOMContentLoaded", () => {
 				_innerHTML.replace(
 					/{gird-item}([\s\S]*?){\/gird-item}/g,
 					function ($0, $1) {
-						contents += `<div class="joe_gird__item">${$1
+						contents += `<div class="virelo_gird__item">${$1
 							.trim()
 							.replace(/^(<br>)|(<br>)$/g, "")}</div>`;
 					}
 				);
-				let htmlStr = `<div class="joe_gird" style="gap: ${this.options.gap}px; grid-template-columns: repeat(${this.options.column}, 1fr);">${contents}</div>`;
+				let htmlStr = `<div class="virelo_gird" style="gap: ${this.options.gap}px; grid-template-columns: repeat(${this.options.column}, 1fr);">${contents}</div>`;
 				if (getChildren(this, "_content")) {
 					getChildren(this, "_content").innerHTML = htmlStr;
 				} else {
@@ -997,8 +997,8 @@ document.addEventListener("DOMContentLoaded", () => {
 	);
 
 	customElements.define(
-		"joe-copy",
-		class JoeCopy extends HTMLElement {
+		"virelo-copy",
+		class VireloCopy extends HTMLElement {
 			constructor() {
 				super();
 				this.options = {
@@ -1007,8 +1007,8 @@ document.addEventListener("DOMContentLoaded", () => {
 					color: this.getAttribute("color") || "inherit",
 					bold: this.getAttribute("bold") != null ? "bold" : "normal",
 				};
-				this.innerHTML = `<span class="joe_copy" style="cursor: pointer; user-select: none;font-weight:${this.options.bold};color:${this.options.color};">${this.options.title}</span>`;
-				const button = getChildren(this, "joe_copy");
+				this.innerHTML = `<span class="virelo_copy" style="cursor: pointer; user-select: none;font-weight:${this.options.bold};color:${this.options.color};">${this.options.title}</span>`;
+				const button = getChildren(this, "virelo_copy");
 				if (typeof ClipboardJS !== "undefined" && typeof Qmsg !== "undefined") {
 					new ClipboardJS(button, { text: () => this.options.content }).on(
 						"success",
@@ -1024,19 +1024,19 @@ document.addEventListener("DOMContentLoaded", () => {
 	);
 
 	customElements.define(
-		"joe-copy-icon",
-		class JoeCopyIcon extends HTMLElement {
+		"virelo-copy-icon",
+		class VireloCopyIcon extends HTMLElement {
 			constructor() {
 				super();
 				this.options = {
 					title: this.getAttribute("title") || '',
-					icon: this.getAttribute("icon") || "joe-font joe-icon-copy",
+					icon: this.getAttribute("icon") || "virelo-font virelo-icon-copy",
 					content: this.getAttribute("content") || "默认文本",
 					spanStyle: this.getAttribute("spanStyle") || "",
 					iconStyle: this.getAttribute("iconStyle") || "",
 				};
-				this.innerHTML = `<span class="joe_copy" style="cursor: pointer; user-select: none;word-break: break-all;${this.options.spanStyle}">${this.options.title}<i style="margin-left:4px;display:inline;${this.options.iconStyle}" class="${this.options.icon}"></i></span>`;
-				const button = getChildren(this, "joe_copy");
+				this.innerHTML = `<span class="virelo_copy" style="cursor: pointer; user-select: none;word-break: break-all;${this.options.spanStyle}">${this.options.title}<i style="margin-left:4px;display:inline;${this.options.iconStyle}" class="${this.options.icon}"></i></span>`;
+				const button = getChildren(this, "virelo_copy");
 				if (typeof ClipboardJS !== "undefined" && typeof Qmsg !== "undefined") {
 					new ClipboardJS(button, { text: () => this.options.content }).on(
 						"success",
@@ -1051,5 +1051,5 @@ document.addEventListener("DOMContentLoaded", () => {
 		}
 	);
 
-	$(".joe_detail__article p:empty").remove();
+	$(".virelo_detail__article p:empty").remove();
 });
