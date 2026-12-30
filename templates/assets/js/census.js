@@ -26,7 +26,7 @@ const censusContext = {
 
 		function initChart() {
 			Utils.request({
-				url: Joe.BASE_API,
+				url: Virelo.BASE_API,
 				type: "POST",
 				returnRaw: true,
 				data: {
@@ -36,14 +36,14 @@ const censusContext = {
 				.then((res) => {
 					if (!res.status) Qmsg.warning("服务器接口异常！");
 					{
-						$(".joe_census__server-item .count .core").html(`${res.cpu[1]} 核`);
-						$(".joe_census__server-item .count .ram").html(
+						$(".virelo_census__server-item .count .core").html(`${res.cpu[1]} 核`);
+						$(".virelo_census__server-item .count .ram").html(
 							`${megaknotsToSize(res.memory.memTotal)}`
 						);
-						$(".joe_census__server-item .count .up").html(
+						$(".virelo_census__server-item .count .up").html(
 							`总发送：${bytesToSize(res.upTotal)}`
 						);
-						$(".joe_census__server-item .count .down").html(
+						$(".virelo_census__server-item .count .down").html(
 							`总接收：${bytesToSize(res.downTotal)}`
 						);
 						const stamp = new Date();
@@ -248,7 +248,7 @@ const censusContext = {
 		const categoryDom = document.querySelector("#category");
 		const categoryChart = echarts.init(categoryDom);
 		const seriesData = [];
-		$(".joe_census__basic-item.category ul li").each((index, item) => {
+		$(".virelo_census__basic-item.category ul li").each((index, item) => {
 			seriesData.push({
 				name: item.getAttribute("data-name"),
 				value: item.getAttribute("data-value"),
@@ -276,7 +276,7 @@ const censusContext = {
 		const latelyChart = echarts.init(latelyDom);
 
 		Utils.request({
-			url: Joe.BASE_API,
+			url: Virelo.BASE_API,
 			type: "POST",
 			returnRaw: true,
 			data: {
@@ -338,10 +338,10 @@ const censusContext = {
 	archive() {
 		let page = 0;
 		function initFiling() {
-			if ($(".joe_census__filing .button").html() === "loading...") return;
+			if ($(".virelo_census__filing .button").html() === "loading...") return;
 
 			Utils.request({
-				url: Joe.BASE_API,
+				url: Virelo.BASE_API,
 				type: "POST",
 				returnRaw: true,
 				data: {
@@ -351,7 +351,7 @@ const censusContext = {
 			})
 				.then((res) => {
 					if (!res.length) {
-						$(".joe_census__filing .item.load").remove();
+						$(".virelo_census__filing .item.load").remove();
 						return Qmsg.warning("没有更多内容了");
 					}
 					let htmlStr = "";
@@ -377,14 +377,14 @@ const censusContext = {
 						`;
 					});
 					$("#filing").append(htmlStr);
-					$(".joe_census__filing .button").html("加载更多");
+					$(".virelo_census__filing .button").html("加载更多");
 				})
 				.catch((err) => {
 					console.log(err);
 				});
 		}
 		initFiling();
-		$(".joe_census__filing .content").on("click", ".panel", function () {
+		$(".virelo_census__filing .content").on("click", ".panel", function () {
 			const panelBox = $(this).parents(".content");
 			panelBox.find(".panel").not($(this)).removeClass("in");
 			panelBox
@@ -394,7 +394,7 @@ const censusContext = {
 				.hide("fast");
 			$(this).toggleClass("in").siblings(".panel-body").stop().toggle("fast");
 		});
-		$(".joe_census__filing .button").on("click", function () {
+		$(".virelo_census__filing .button").on("click", function () {
 			initFiling();
 			$(this).html("loading...");
 		});
