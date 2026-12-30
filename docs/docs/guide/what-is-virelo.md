@@ -1,32 +1,31 @@
-# About Virelo
+# 关于 Virelo
 
-Virelo is a modern, responsive blog theme for [Halo](https://www.halo.run/). It aims to provide a comfortable reading and publishing experience with a card-based layout, flexible theme settings, and support for common Halo plugins.
+Virelo 是一款面向 [Halo](https://www.halo.run/) 的现代化博客主题，提供响应式布局、灵活的主题设置和常用内容展示功能。
 
-## Highlights
+## 功能特点
 
-- Responsive layouts for desktop and mobile devices
-- Light and dark modes
-- Article table of contents, related posts, and code highlighting
-- Configurable author information and site presentation
-- Integration points for Halo search, comment, links, moments, and photo plugins
-- Custom label styles and custom page templates
+- 适配桌面端与移动端的响应式布局
+- 浅色与深色显示模式
+- 文章目录、相关文章和代码高亮
+- 博主资料及站点展示配置
+- 可与 Halo 搜索、评论、友链、瞬间和图库等插件配合使用
+- 自定义内容标签和独立页面模板
 
-Some integrations require separately installing and configuring the corresponding Halo plugins.
+部分扩展功能需要单独安装并配置对应的 Halo 插件。
 
-## Compatibility
+## 兼容要求
 
-The theme metadata currently requires Halo `>=2.22.2`. Check the repository's [theme.yaml](https://github.com/oceansuc/halo-theme-virelo/blob/main/theme.yaml) for the current requirement.
+主题要求 Halo 版本为 `>=2.22.2`。具体要求以仓库中的 [theme.yaml](https://github.com/oceansuc/halo-theme-virelo/blob/main/theme.yaml) 为准。
 
-## Installation
+## 安装
 
-1. Download the source archive from the [Virelo GitHub repository](https://github.com/oceansuc/halo-theme-virelo).
-2. Install it from **Halo Console → Appearance → Themes**.
-3. Activate Virelo, then open the theme settings and save the initial configuration.
+1. 从 [Virelo 项目仓库](https://github.com/oceansuc/halo-theme-virelo)下载主题源码。
+2. 进入 Halo 后台「外观 → 主题」。
+3. 通过主题安装入口上传主题包。
+4. 启用 Virelo，并进入主题设置完成初始化配置。
 
-If the source archive is not accepted by your Halo version, create an installable theme package using the project's build workflow.
+如果当前 Halo 版本不支持直接安装源码压缩包，请先按照项目构建流程生成主题安装包。
 
-## Heritage
+## 配置
 
-Virelo is an independently maintained derivative of [Halo Theme Joe3](https://github.com/jiewenhuang/halo-theme-joe3.0), itself adapted from [Halo Theme Joe2.0](https://github.com/qinhua/halo-theme-joe2.0). Internal compatibility identifiers and legacy implementation names are intentionally retained where changing them could disrupt existing installations.
-
-The original attribution and CC BY-NC-SA 4.0 license obligations remain in effect. See the repository's [LICENSE](https://github.com/oceansuc/halo-theme-virelo/blob/main/LICENSE).
+首次安装后，请进入主题设置检查各项选项并保存。使用搜索、评论、友链、瞬间和图库等功能时，请确认已安装相应插件。
