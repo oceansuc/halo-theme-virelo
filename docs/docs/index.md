@@ -3,11 +3,11 @@ layout: home
 
 hero:
   name: Virelo
-  text: A modern Halo theme
-  tagline: A clean, responsive writing space — independently maintained by Oceansuc.
+  text: 一款现代化 Halo 博客主题
+  tagline: 简洁清晰的阅读体验，灵活的配置方式，适配桌面与移动设备。
   image:
     src: /virelo-logo.svg
-    alt: Virelo theme logo
+    alt: Virelo 主题标志
   actions:
     - theme: brand
       text: 快速开始
