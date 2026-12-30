@@ -298,7 +298,7 @@ const commonContext = {
 		if (!$pdfs.length) return;
 		$pdfs.each((_index, item) => {
 			const $item = $(item);
-			options = {
+			const options = {
 				src: $item.attr("src") || "",
 				width: $item.attr("width") || "100%",
 				height: $item.attr("height") || "500px",
