@@ -1,4 +1,6 @@
 
+> 兼容说明：旧文章中使用的 `joe-*` 自定义标签仍保留兼容；新文章建议使用下方 `virelo-*` 标签。
+
 ## 居中标题
 
 
@@ -192,7 +194,7 @@
 
 
 ```HTML
-<virelo-dplayer src="https://stream7.iqilu.com/10339/upload_transcode/202002/17/20200217101826WjyFCbUXQ2.mp4"></virelo-dplyer>
+<virelo-dplayer src="https://stream7.iqilu.com/10339/upload_transcode/202002/17/20200217101826WjyFCbUXQ2.mp4"></virelo-dplayer>
 ```
 
 ## Bilibili 视频

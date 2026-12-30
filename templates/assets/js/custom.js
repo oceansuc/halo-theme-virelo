@@ -5,6 +5,19 @@ function getChildren(el, className) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+	// Backward compatibility: keep Joe3 custom tags working in existing posts.
+	[
+		"mtitle", "mp3", "music", "mlist", "abtn", "anote", "dotted", "cloud",
+		"read-limited", "card-default", "message", "progress", "callout",
+		"card-describe", "card-list", "alert", "timeline", "collapse", "dplayer",
+		"bilibili", "raw-content", "tabs", "gird", "copy", "copy-icon",
+	].forEach((name) => {
+		const VireloElement = customElements.get(`virelo-${name}`);
+		if (VireloElement && !customElements.get(`joe-${name}`)) {
+			customElements.define(`joe-${name}`, class extends VireloElement {});
+		}
+	});
+
 	$(".virelo_detail__article p:empty").remove();
 
 	customElements.define(

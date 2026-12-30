@@ -1,6 +1,6 @@
-$(document).pjax("a[target!=_blank]", "#Joe", {
-	scrollTo: $("#Joe").offsetTop - 60,
-	fragment: "#Joe",
+$(document).pjax("a[target!=_blank]", "#Virelo", {
+	scrollTo: $("#Virelo").offsetTop - 60,
+	fragment: "#Virelo",
 	timeout: 5000,
 });
 
@@ -16,7 +16,7 @@ $(document).on("pjax:send", function () {
 	if ($("#js-toc").length) tocbot.destroy();
 	$("html, body").animate(
 		{
-			scrollTop: $("#Joe").position().top - 60,
+			scrollTop: $("#Virelo").position().top - 60,
 		},
 		500
 	);
