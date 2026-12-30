@@ -5,6 +5,7 @@ metadata:
   name: theme-Virelo
 spec:
   displayName: Virelo
+  # Current Virelo maintainer; upstream authorship is documented in README.md.
   author:
     name: Oceansuc
     website: 'https://github.com/oceansuc'
