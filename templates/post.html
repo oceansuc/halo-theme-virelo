@@ -14,22 +14,22 @@
         <th:block th:replace="~{modules/macro/navbar :: navbar}" />
         <th:block th:replace="~{modules/post_bread :: post_bread}" />
         <div
-          class="joe_container joe_main_container page-post"
+          class="virelo_container virelo_main_container page-post"
           th:classappend="${theme.config.theme.enable_show_in_up ? 'animated fadeIn':''}"
         >
-          <div class="joe_main joe_post">
+          <div class="virelo_main virelo_post">
             <th:block
               th:with="contributor = ${contributorFinder.getContributor(post.status.contributors[post.status.contributors.size()-1])}"
             >
               <div
-                class="joe_detail"
+                class="virelo_detail"
                 data-status="PUBLISHED"
                 th:data-cid="${post.metadata.name}"
                 th:data-clikes="${post.stats.upvote}"
                 th:data-author="${contributor.displayName}"
               >
                 <th:block th:if="${post.categories}">
-                  <div class="joe_detail__category">
+                  <div class="virelo_detail__category">
                     <th:block th:each="category : ${post.categories}">
                       <a
                         th:href="${category.status.permalink}"
@@ -43,11 +43,11 @@
                 <th:block
                   th:if="${#annotations.getOrDefault(post, 'use_raw_content', 'false') == 'true'}"
                 >
-                  <span class="joe_raw" title="原始内容"></span>
+                  <span class="virelo_raw" title="原始内容"></span>
                 </th:block>
-                <div class="joe_detail-wrapper">
+                <div class="virelo_detail-wrapper">
                   <h1
-                    class="joe_detail__title"
+                    class="virelo_detail__title"
                     th:classappend="${theme.config.post.enable_title_shadow ? 'txt-shadow':''}"
                   >
                     [[${post.spec.title}]]
@@ -55,8 +55,8 @@
                   <th:block
                     th:if="${theme.config.post.enable_page_meta} and ${#annotations.getOrDefault(post, 'enable_page_meta', 'true')}"
                   >
-                    <div class="joe_detail__count">
-                      <div class="joe_detail__count-information">
+                    <div class="virelo_detail__count">
+                      <div class="virelo_detail__count-information">
                         <img
                           width="35"
                           height="35"
@@ -64,7 +64,7 @@
                           th:src="${theme.config.blogger.lazyload_avatar}"
                           th:data-src="${contributor.avatar}"
                           th:alt="${contributor.displayName}"
-                          onerror="Joe.errorImg(this, 'ErrAvatarImg')"
+                          onerror="Virelo.errorImg(this, 'ErrAvatarImg')"
                         />
                         <div class="meta">
                           <div class="author">
@@ -104,24 +104,24 @@
                               th:if="${#annotations.getOrDefault(post, 'enable_collect_check', 'true')} and ${theme.config.other.check_baidu_collect}"
                             >
                               <span class="line">/</span>
-                              <span class="text" id="joe_baidu_record">正在检测是否收录...</span>
+                              <span class="text" id="virelo_baidu_record">正在检测是否收录...</span>
                             </th:block>
                           </div>
                         </div>
                       </div>
                       <time
-                        class="joe_detail__count-created"
+                        class="virelo_detail__count-created"
                         th:datetime="${#dates.format(post.status.lastModifyTime,'MM/dd')}"
                         >[[${#dates.format(post.status.lastModifyTime,'MM/dd')}]]</time
                       >
                     </div>
                   </th:block>
 
-                  <div class="joe_detail__overdue">
+                  <div class="virelo_detail__overdue">
                     <th:block
                       th:if="${#annotations.getOrDefault(post, 'enable_passage_tips' ,'true') == 'true'} and ${theme.config.post.enable_passage_tips}"
                     >
-                      <div class="joe_detail__overdue-wrapper">
+                      <div class="virelo_detail__overdue-wrapper">
                         <div class="title">
                           <svg
                             class="icon"
@@ -198,7 +198,7 @@
                     />
                   </th:block>
                   <article
-                    th:class="'joe_detail__article animated fadeIn '+${#annotations.getOrDefault(post, 'img_align', 'center')+'-img'}"
+                    th:class="'virelo_detail__article animated fadeIn '+${#annotations.getOrDefault(post, 'img_align', 'center')+'-img'}"
                     th:classappend="|${(#annotations.getOrDefault(post, 'enable_read_limit', 'false') == 'true' && (#authentication.name == 'anonymousUser' || contributor.name != #authentication.name)) ? 'limited': ''} ${(#annotations.getOrDefault(post, 'enable_copy', 'true') == 'false' or theme.config.post.enable_copy != true) ? 'uncopy' : ''} ${theme.config.post.enable_indent ? 'indent':''} ${(theme.config.code_block.enable_code_line_number == true and theme.config.code_block.enable_code_newline !=true) ? 'line-numbers':''} ${theme.config.code_block.enable_single_code_select == true ? 'single_code_select': ''}|"
                   >
                     <div id="post-inner">
@@ -210,22 +210,22 @@
                       <th:block
                         th:if="${#annotations.getOrDefault(post, 'use_raw_content', 'false') =='true'}"
                       >
-                        <joe-raw-content>
+                        <virelo-raw-content>
                           <div id="_raw">[[${post.content.content}]]</div>
-                        </joe-raw-content>
+                        </virelo-raw-content>
                       </th:block>
                     </div>
                     <th:block
                       th:if="${#annotations.getOrDefault(post, 'enable_read_limit', 'false') == 'true' && (#authentication.name == 'anonymousUser' || contributor.name != #authentication.name)}"
                       th:with="authenticationDisplayName=${#authentication.name == 'anonymousUser' ? '游客' : contributorFinder.getContributor(#authentication.name).displayName}"
                     >
-                      <joe-read-limited
+                      <virelo-read-limited
                         th:username="${#authentication.name}"
                         th:display-name="${authenticationDisplayName}"
                         th:comment-name="${post.metadata.name}"
                         th:comment-kind="Post"
                         th:comment-plugin="${(theme.config.basic.comment_option == 'default' || #strings.trim(theme.config.basic.waline.waline_serverURL) =='') ? 'CommentWidgetPlugin' : 'WalinePlugin'}"
-                      ></joe-read-limited>
+                      ></virelo-read-limited>
                     </th:block>
                   </article>
                   <th:block
@@ -247,17 +247,17 @@
               </div>
               <th:block th:replace="~{modules/post_operate_aside :: post_operate_aside}" />
               <ul
-                class="joe_post__pagination"
+                class="virelo_post__pagination"
                 th:with="postCursor = ${postFinder.cursor(post.metadata.name)}"
               >
-                <li class="joe_post__pagination-item prev" th:if="${postCursor.hasPrevious()}">
+                <li class="virelo_post__pagination-item prev" th:if="${postCursor.hasPrevious()}">
                   <a
                     th:href="@{${postCursor.previous.status.permalink}}"
                     th:title="${postCursor.previous.spec.title}"
                     >上一篇</a
                   >
                 </li>
-                <li class="joe_post__pagination-item next" th:if="${postCursor.hasNext()}">
+                <li class="virelo_post__pagination-item next" th:if="${postCursor.hasNext()}">
                   <a
                     th:href="@{${postCursor.next.status.permalink}}"
                     th:title="${postCursor.next.spec.title}"
@@ -268,13 +268,13 @@
               <th:block
                 th:if="${theme.config.other.enable_clean_mode != true} and ${theme.config.post.enable_comment}"
               >
-                <div class="joe_comment">
+                <div class="virelo_comment">
                   <th:block
                     th:if="${#annotations.getOrDefault(post, 'enable_comment', 'true') != 'true'}"
                   >
-                    <div class="joe_comment__close">
+                    <div class="virelo_comment__close">
                       <svg
-                        class="joe_comment__close-icon"
+                        class="virelo_comment__close-icon"
                         viewBox="0 0 1024 1024"
                         xmlns="http://www.w3.org/2000/svg"
                         width="18"
@@ -299,10 +299,10 @@
               <th:block
                 th:if="${theme.config.other.enable_clean_mode == true} or ${theme.config.post.enable_comment !=true}"
               >
-                <div class="joe_comment">
-                  <div class="joe_comment__close">
+                <div class="virelo_comment">
+                  <div class="virelo_comment__close">
                     <svg
-                      class="joe_comment__close-icon"
+                      class="virelo_comment__close-icon"
                       viewBox="0 0 1024 1024"
                       xmlns="http://www.w3.org/2000/svg"
                       width="18"
@@ -325,7 +325,7 @@
         </div>
         <th:block th:if="${theme.config.post.enable_progress_bar}">
           <div
-            class="joe_progress_bar"
+            class="virelo_progress_bar"
             th:style="'background:'+${theme.config.post.progress_bar_bgc ?: ''}"
           ></div>
         </th:block>
