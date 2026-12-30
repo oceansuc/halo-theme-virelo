@@ -55,12 +55,26 @@ pnpm install --frozen-lockfile
 pnpm build
 ```
 
-构建命令会先执行资源编译，再调用 `theme-package` 打包。当前 `theme.yaml` 版本为 `1.5.0`，默认生成的安装包为 `dist/theme-Virelo-1.5.0.zip`。ZIP 根目录应直接包含 `theme.yaml`、`settings.yaml`、`annotation-setting.yaml`、`LICENSE` 和 `templates/`。请上传该 ZIP 到 Halo；不要上传 GitHub 源码 ZIP，也不要将 Gradle JAR 当作主题安装包。
+构建命令会先执行资源编译，再调用 `theme-package` 打包。当前 `theme.yaml` 版本为 `1.5.0`，默认生成的安装包为 `dist/theme-Virelo-1.5.0.zip`。ZIP 根目录应直接包含 `theme.yaml`、`settings.yaml`、`annotation-setting.yaml`、`LICENSE` 和 `templates/`。请上传该 ZIP 到 Halo；不要将 GitHub 源码 ZIP 当作主题安装包。
 
 ## 文档
 
 文档源码位于 `docs/docs/`，使用 VitePress 构建。
 
+## 来源与致谢
+
+Virelo 是基于现有开源主题进行的二次修改，并非从零原创：
+
+- [Halo Theme Joe3](https://github.com/jiewenhuang/halo-theme-joe3.0)：Virelo 直接改编的上游项目，维护者为 Jiewenhuang。
+- [Halo Theme Joe2.0](https://github.com/qinhua/halo-theme-joe2.0)：Joe3 上游 README 说明其适配自该项目，作者为 Qinhua。
+- [Typecho Themes Joe](https://github.com/HaoOuBa/Joe)：Joe2.0 项目说明其 Halo 移植源自该主题，原作者为 HaoOuBa。
+
+感谢以上项目作者，以及 Halo、theme-starter 和上游致谢中列出的其他开源项目。
+
+Virelo 的修改包括独立主题标识、品牌素材、模板与资源路径调整、部分代码修正、文档和构建流程整理。主题元数据中的 Oceansuc 表示 Virelo 当前维护者，不代表上述上游作品的原作者。
+
 ## 许可
 
-本仓库包含第三方开源代码及其适用的许可声明。使用、修改或再分发前，请阅读仓库中的 [LICENSE](LICENSE) 及相关许可文件，并遵守其适用条款。
+本项目保留上游 Joe3 使用的 **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International（CC BY-NC-SA 4.0）** 许可。再使用或分发时，请保留来源与作者归属、注明修改，并遵守署名、非商业使用和相同方式共享等条款。完整文本见 [LICENSE](LICENSE)。
+
+
