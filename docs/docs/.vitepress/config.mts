@@ -3,7 +3,7 @@ import { defineConfig } from 'vitepress'
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   title: 'Virelo',
-  description: 'Virelo — a modern, responsive Halo blog theme.',
+  description: 'Virelo 是一款面向 Halo 的现代化响应式博客主题。',
   base: '/halo-theme-virelo/',
   themeConfig: {
     search: {
