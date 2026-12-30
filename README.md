@@ -45,6 +45,7 @@ Virelo 注重清晰的阅读体验、灵活的后台配置与桌面及移动设�
 - 菜单图标可按配置要求填写图标字体及图标类名。
 - 自定义标签的使用方法请查看[自定义标签文档](docs/docs/theme-style/custom-labels.md)。
 - 切换主题或升级前，建议备份 Halo 数据及主题配置。
+- 较早版本可能因文章元数据表单使用随机资源名称而累积重复的 `AnnotationSetting`。当前版本已改为固定名称，后续重载会复用资源；历史重复项不会自动删除。如后台已有重复表单，请先备份，再在 Halo 的系统资源管理中核对并手动清理旧的 `annotation-setting-*` 资源，勿删除当前 `theme-Virelo-*-annotation-setting` 资源。
 
 ## 开发与构建
 
