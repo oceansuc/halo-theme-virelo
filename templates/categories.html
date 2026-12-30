@@ -13,13 +13,13 @@
           <th:block th:replace="~{modules/macro/big_banner :: big_banner(${title})}" />
         </th:block>
         <div
-          class="joe_container joe_main_container page-categories"
+          class="virelo_container virelo_main_container page-categories"
           th:classappend="|${theme.config.theme.enable_show_in_up ?'animated showInUp':''} ${theme.config.aside.aside_position == 'left' ? 'revert':''}|"
         >
-          <div class="joe_main">
-            <div class="joe_index">
-              <div class="joe_index__title">
-                <ul class="joe_index__title-title pl-15">
+          <div class="virelo_main">
+            <div class="virelo_index">
+              <div class="virelo_index__title">
+                <ul class="virelo_index__title-title pl-15">
                   <li class="item active">
                     [[${theme.config.categories.categories_title ?: '全部分类'}]]<span
                       class="totals"
@@ -28,9 +28,9 @@
                   </li>
                 </ul>
               </div>
-              <div class="joe_index__hot categories">
+              <div class="virelo_index__hot categories">
                 <ul
-                  th:class="'joe_index__hot-list'+${theme.config.categories.categories_type  == 'card'?' ':'-tag'}+ ' animated fadeIn'"
+                  th:class="'virelo_index__hot-list'+${theme.config.categories.categories_type  == 'card'?' ':'-tag'}+ ' animated fadeIn'"
                 >
                   <th:block th:if="${theme.config.categories.categories_type=='card'}">
                     <li class="item" th:each="category : ${categories}">
@@ -57,7 +57,7 @@
                             sizes="(max-width: 1600px) 100vw, 1600px"
                             th:src="${theme.config.home.lazyload_thumbnail}"
                             th:alt="${category.spec.displayName}"
-                            onerror="Joe.errorImg(this, 'HomeErrImg')"
+                            onerror="Virelo.errorImg(this, 'HomeErrImg')"
                           />
                           <figcaption class="title">[[${category.spec.displayName}]]</figcaption>
                         </figure>
