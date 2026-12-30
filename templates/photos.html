@@ -9,16 +9,16 @@
       <div id="Joe">
         <th:block th:replace="~{modules/macro/navbar :: navbar}" />
         <div
-          class="joe_container joe_main_container page-photos"
+          class="virelo_container virelo_main_container page-photos"
           th:classappend="|${theme.config.theme.enable_show_in_up ? 'animated showInUp':''} ${theme.config.aside.aside_position == 'left' ? 'revert':''}|"
         >
-          <div class="joe_main">
-            <div class="joe_photos__type">
-              <div class="joe_photos__type-title">
-                <i class="jiewen joe-icon-tupian"></i
+          <div class="virelo_main">
+            <div class="virelo_photos__type">
+              <div class="virelo_photos__type-title">
+                <i class="jiewen virelo-icon-tupian"></i
                 >&nbsp;[[${theme.config.photos.photos_title?:'我的图库'}]]
               </div>
-              <nav class="joe_photos__filter">
+              <nav class="virelo_photos__filter">
                 <ul>
                   <li data-sjslink="*" class="active">
                     <a>全部</a>
@@ -56,7 +56,7 @@
                         th:data-src="${photo.spec.url}"
                         th:alt="${photo.spec.displayName}"
                         th:src="@{/assets/img/photo_loading.gif}"
-                        onerror="Joe.errorImg(this, 'LoadFailedImg')"
+                        onerror="Virelo.errorImg(this, 'LoadFailedImg')"
                       />
                     </a>
                   </div>
