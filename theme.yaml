@@ -3,9 +3,6 @@ kind: Theme
 metadata:
   # Keep the original internal identifier for compatibility with existing installations.
   name: theme-Joe3
-  annotations:
-    # Original Halo App Store identifier retained as upstream metadata.
-    'store.halo.run/app-id': 'app-ZxiPb'
 spec:
   displayName: Virelo
   author:
