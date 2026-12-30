@@ -1,9 +1,9 @@
 <!doctype html>
 <html th:lang="${#locale.toLanguageTag}" xmlns:th="https://www.thymeleaf.org">
   <th:block th:fragment="ads_aside_img(ads_url, ads_img)">
-    <section class="joe_aside__item advert">
+    <section class="virelo_aside__item advert">
       <a
-        class="joe_advert"
+        class="virelo_advert"
         target="_blank"
         rel="noopener noreferrer nofollow"
         th:href="${ads_url}"
@@ -15,13 +15,13 @@
           th:data-src="${ads_img}"
           th:src="${theme.config.home.lazyload_thumbnail}"
           alt="广告"
-          onerror="Joe.errorImg(this)"
+          onerror="Virelo.errorImg(this)"
         />
         <span class="icon">广告</span>
       </a>
     </section>
   </th:block>
   <th:block th:fragment="ads_aside_code(ads_code)">
-    <section class="joe_aside__item advert" th:utext="${ads_code}"></section>
+    <section class="virelo_aside__item advert" th:utext="${ads_code}"></section>
   </th:block>
 </html>
