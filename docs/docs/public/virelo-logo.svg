@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" role="img" aria-labelledby="title desc">
+  <title id="title">Virelo</title>
+  <desc id="desc">Virelo theme logo</desc>
+  <rect width="520" height="120" rx="22" fill="#14243A"/>
+  <path d="M42 27h22l25 53 25-53h22L99 98H78L42 27Z" fill="#F4F8FB"/>
+  <path d="M91 80 114 27h22L112 80H91Z" fill="#12B8A6"/>
+  <circle cx="139" cy="82" r="6" fill="#12B8A6"/>
+  <text x="168" y="82" fill="#F4F8FB" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="58" font-weight="650" letter-spacing="1">Virelo</text>
+</svg>
