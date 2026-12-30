@@ -3263,15 +3263,9 @@ spec:
           name: check_baidu_collect
           id: check_baidu_collect
           key: check_baidu_collect
-          label: 检查百度收录情况
-        - $formkit: text
-          if: '$get(check_baidu_collect).value == true'
-          name: baidu_token
-          id: baidu_token
-          key: baidu_token
-          label: 百度推送Token
-          value: ''
-          help: '文章页未收录时会自动将当前链接推送给百度加快收录，Token在百度收录平台注册账号获取（必须启用“检查百度收录”并填入token才生效），https://ziyuan.baidu.com/linksubmit'
+          label: 显示百度提交入口
+          help: '文章页显示百度搜索资源平台手动提交入口；不再调用第三方收录查询或推送服务。'
+          value: false
         - $formkit: switch
           name: enable_console_theme
           id: enable_console_theme
