@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -53,10 +53,27 @@ jobs:
           unzip -Z1 "$package" | grep -qx 'annotation-setting.yaml'
           unzip -Z1 "$package" | grep -qx 'templates/'
 
-      - name: Upload theme package
+      - name: Upload theme package as workflow artifact
         uses: actions/upload-artifact@v4
         with:
           name: Virelo-1.5.0
           path: dist/theme-Virelo-1.5.0.zip
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="v1.5.0"
+          package="dist/theme-Virelo-1.5.0.zip"
+
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" \
+              --title "Virelo 1.5.0" \
+              --notes "Virelo Halo theme 1.5.0. The attached ZIP is the installable Halo theme package."
+          fi
+
+          gh release upload "$tag" "$package" --clobber
