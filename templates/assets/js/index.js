@@ -4,7 +4,7 @@ const homeContext = {
 	initSwiper() {
 		if (
 			ThemeConfig.enable_banner &&
-			$(".joe_index__banner .swiper").length !== 0
+			$(".virelo_index__banner .swiper").length !== 0
 		) {
 
 			new Swiper('.swiper', {
@@ -91,17 +91,17 @@ const homeContext = {
 // 			4: "likes",
 // 		};
 // 		const pageSize = ThemeConfig.post_index_page_size;
-// 		const $el = $(".joe_index__list");
+// 		const $el = $(".virelo_index__list");
 // 		const $headerHeight =
-//       ThemeConfig.enable_fixed_header || Joe.isMobile
-//       	? $(".joe_header").height()
+//       ThemeConfig.enable_fixed_header || Virelo.isMobile
+//       	? $(".virelo_header").height()
 //       	: 0;
 // 		const $navItems = $(".passage-list-tabs .item");
 // 		const $navLine = $(".passage-list-tabs .line");
-// 		const $domList = $el.find(".joe_list");
-// 		const $domEmpty = $el.find(".joe_empty");
-// 		const $domLoad = $(".joe_load");
-// 		const $domLoading = $el.find(".joe_list__loading");
+// 		const $domList = $el.find(".virelo_list");
+// 		const $domEmpty = $el.find(".virelo_empty");
+// 		const $domLoad = $(".virelo_load");
+// 		const $domLoading = $el.find(".virelo_list__loading");
 // 		$navLine.attr("style", `width:${$navItems.eq(0).width()}px;`);
 // 		let queryData = {
 // 			page: 0,
@@ -158,7 +158,7 @@ const homeContext = {
 // 						reslove(resD.length ? resD.length - 1 : 0);
 // 					})
 // 					.catch((err) => {
-// 						if ($(".joe_list__item").length === 0) {
+// 						if ($(".virelo_list__item").length === 0) {
 // 							$domList.hide();
 // 							$domEmpty.removeClass("hide");
 // 						}
@@ -179,7 +179,7 @@ const homeContext = {
 //         		: ""
 //         	: "_blank";
 //
-// 			return `<li class="joe_list__item default animated wow" data-wow-delay="0.${index}s">
+// 			return `<li class="virelo_list__item default animated wow" data-wow-delay="0.${index}s">
 //             ${
 // 	ThemeConfig.enable_post_thumbnail
 // 		? `<a href="${post.fullPath}" class="thumbnail" title="${
@@ -187,13 +187,13 @@ const homeContext = {
 // 		}" target="${link_behavior}" rel="noopener noreferrer">
 //                       <img width="100%" height="100%" class="lazyload" src="${
 // 	ThemeConfig.lazyload_thumbnail
-// }" data-src="${thumbnail}" onerror="Joe.errorImg(this,${
+// }" data-src="${thumbnail}" onerror="Virelo.errorImg(this,${
 // 	ThemeConfig.fallback_thumbnail
 // })" alt="${post.title}">
 //                       <time datetime="${Utils.formatDate(
 // 		post.createTime
 // 	)}">${Utils.formatDate(post.createTime)}</time>
-//                       <i class="joe-font joe-icon-picture"></i>
+//                       <i class="virelo-font virelo-icon-picture"></i>
 //                   </a>`
 // 		: ""
 // }
@@ -214,13 +214,13 @@ const homeContext = {
 //             <div class="meta">
 //                 <ul class="items">
 //                     <li>${Utils.formatDate(post.createTime)}</li>
-//                     <li><i class="joe-font joe-icon-eye"></i>${
+//                     <li><i class="virelo-font virelo-icon-eye"></i>${
 // 	post.visits || 0
 // }</li>
-//                     <li><i class="joe-font joe-icon-message"></i>${
+//                     <li><i class="virelo-font virelo-icon-message"></i>${
 // 	post.commentCount || 0
 // }</li>
-//                     <li><i class="joe-font joe-icon-dianzan"></i>${
+//                     <li><i class="virelo-font virelo-icon-dianzan"></i>${
 // 	post.likes || 0
 // }</li>
 //                 </ul>
@@ -262,7 +262,7 @@ const homeContext = {
 // 		$domLoad.on("click", async function (e) {
 // 			e.stopPropagation();
 // 			if ($(this).attr("loading")) return;
-// 			const lastItemTop = $domList.find(".joe_list__item:last").offset().top;
+// 			const lastItemTop = $domList.find(".virelo_list__item:last").offset().top;
 // 			queryData.page++;
 // 			await getDate();
 //
@@ -285,14 +285,14 @@ const homeContext = {
 		}
 		// 在页面加载完成后执行
 		const $headerHeight =
-			ThemeConfig.enable_fixed_header || Joe.isMobile
-				? $(".joe_header").height()
+			ThemeConfig.enable_fixed_header || Virelo.isMobile
+				? $(".virelo_header").height()
 				: 0;
 		$(document).ready(() => {
-			const $domLoadContainer = $(".joe_load_container");
-			$domLoadContainer.on('click','.joe_load', async function () {
-				const lastItemTop = document.querySelector(".joe_list__item:last-child").offsetTop;
-				const $domLoad = $(".joe_load");
+			const $domLoadContainer = $(".virelo_load_container");
+			$domLoadContainer.on('click','.virelo_load', async function () {
+				const lastItemTop = document.querySelector(".virelo_list__item:last-child").offsetTop;
+				const $domLoad = $(".virelo_load");
 				this.domNext = $domLoad.attr('data-next');
 				// console.log(this.domNext)
 				$domLoad.html("加载中...").attr("loading", "true");
@@ -303,9 +303,9 @@ const homeContext = {
 					.then((html) => {
 						const parser = new DOMParser();
 						const doc = parser.parseFromString(html, "text/html");
-						const postListElement = document.querySelector(".joe_list");
+						const postListElement = document.querySelector(".virelo_list");
 						// console.log(postListElement)
-						const postListNewElements = doc.querySelectorAll(".joe_list .joe_list__item");
+						const postListNewElements = doc.querySelectorAll(".virelo_list .virelo_list__item");
 						// console.log(postListNewElements)
 
 						if (postListNewElements && postListNewElements.length > 0) {
@@ -314,15 +314,15 @@ const homeContext = {
 							});
 
 						}
-						const $newDomLoad = $(doc).find(".joe_load");
+						const $newDomLoad = $(doc).find(".virelo_load");
 						if ($newDomLoad.attr('data-next') !== '/') {
 							$domLoadContainer.empty().append($newDomLoad);
 						} else {
 							$domLoadContainer.remove();
 						}
 						// 向下滚动一段距离
-						// const lastItemTop = postListElement.querySelector(".joe_list__item:last-child").offsetTop;
-						// console.log(postListElement.querySelector(".joe_list__item:last-child"))
+						// const lastItemTop = postListElement.querySelector(".virelo_list__item:last-child").offsetTop;
+						// console.log(postListElement.querySelector(".virelo_list__item:last-child"))
 						// console.log($headerHeight)
 						const scrollTop = lastItemTop - $headerHeight; // Adjust the value as needed
 						window.scrollTo({
