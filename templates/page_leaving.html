@@ -9,16 +9,16 @@
       <div id="Joe">
         <th:block th:replace="~{modules/macro/navbar :: navbar}" />
         <div
-          class="joe_container joe_main_container page-sheet"
+          class="virelo_container virelo_main_container page-sheet"
           th:classappend="|${theme.config.theme.enable_show_in_up ? 'animated showInUp':''} ${theme.config.aside.aside_position == 'left' ? 'revert':''}|"
         >
-          <div class="joe_main">
+          <div class="virelo_main">
             <div
-              class="joe_detail"
+              class="virelo_detail"
               th:with="contributor = ${contributorFinder.getContributor(singlePage.status.contributors[0])}"
             >
               <h1
-                class="joe_detail__title"
+                class="virelo_detail__title"
                 th:classappend="${theme.config.post.enable_title_shadow ? 'txt-shadow':''}"
               >
                 [[${singlePage.spec.title}]]
@@ -26,17 +26,17 @@
               <th:block
                 th:if="${theme.config.post.enable_page_meta} and ${#annotations.getOrDefault(singlePage, 'enable_page_meta', 'true')}"
               >
-                <div class="joe_detail__count">
-                  <div class="joe_detail__count-information">
+                <div class="virelo_detail__count">
+                  <div class="virelo_detail__count-information">
                     <img
                       width="35"
                       height="35"
                       class="avatar lazyload"
                       th:src="${theme.config.blogger.lazyload_avatar}"
-                      th:data-src="${contributor.avatar ?: (theme.config.blogger.default_avatar ?: '/themes/theme-Joe3/assets/img/transparent-placeholder.png')}"
+                      th:data-src="${contributor.avatar ?: (theme.config.blogger.default_avatar ?: '/themes/theme-Virelo/assets/img/transparent-placeholder.png')}"
                       th:alt="${contributor.displayName}"
-                      onload="Joe.loadedPlaceholderReplaceImg(this, 'AvatarImg')"
-                      onerror="Joe.errorImg(this, 'ErrAvatarImg')"
+                      onload="Virelo.loadedPlaceholderReplaceImg(this, 'AvatarImg')"
+                      onerror="Virelo.errorImg(this, 'ErrAvatarImg')"
                     />
                     <div class="meta">
                       <div class="author">
@@ -78,27 +78,27 @@
                           th:if="${#annotations.getOrDefault(singlePage, 'enable_collect_check', 'true')} and ${theme.config.other.check_baidu_collect}"
                         >
                           <span class="line">/</span>
-                          <span class="text" id="joe_baidu_record">正在检测是否收录...</span>
+                          <span class="text" id="virelo_baidu_record">正在检测是否收录...</span>
                         </th:block>
                       </div>
                     </div>
                   </div>
                   <time
-                    class="joe_detail__count-created"
+                    class="virelo_detail__count-created"
                     th:datetime="${#dates.format(singlePage.spec.publishTime,'MM/dd')}"
                     >[[${#dates.format(singlePage.spec.publishTime,'MM/dd')}]]</time
                   >
                 </div>
               </th:block>
               <article
-                th:class="'joe_detail__article animated fadeIn '+${#annotations.getOrDefault(singlePage, 'img_align', 'center')+'-img'}"
+                th:class="'virelo_detail__article animated fadeIn '+${#annotations.getOrDefault(singlePage, 'img_align', 'center')+'-img'}"
                 th:classappend="|${#annotations.getOrDefault(singlePage, 'enable_read_limit', 'false') == 'true' ?'limited': ''} ${(#annotations.getOrDefault(singlePage, 'enable_copy', 'true') == 'false' or theme.config.post.enable_copy != true) ? 'uncopy' : ''} ${theme.config.post.enable_indent ? 'indent':''} ${(theme.config.code_block.enable_code_line_number == true and theme.config.code_block.enable_code_newline !=true) ? 'line-numbers':''} ${theme.config.code_block.enable_single_code_select == true ? 'single_code_select': ''}|"
               >
-                <div class="joe_leaving tpl">
+                <div class="virelo_leaving tpl">
                   <th:block
                     th:if="${theme.config.basic.comment_option == 'default'} or ${#strings.trim(theme.config.basic.waline.waline_serverURL) ==''}"
                   >
-                    <ul class="joe_leaving-list">
+                    <ul class="virelo_leaving-list">
                       <li
                         th:each="result : ${commentFinder.list(null,1,20)}"
                         th:with="message_name = ${singlePage.metadata.name}"
@@ -110,10 +110,10 @@
                               class="avatar lazyload"
                               th:src="${theme.config.blogger.lazyload_avatar}"
                               alt="用户头像"
-                              th:data-src="${result.owner.avatar ?: (theme.config.blogger.default_avatar ?: '/themes/theme-Joe3/assets/img/transparent-placeholder.png')}"
+                              th:data-src="${result.owner.avatar ?: (theme.config.blogger.default_avatar ?: '/themes/theme-Virelo/assets/img/transparent-placeholder.png')}"
                               th:data-text-avatar="${result.spec.owner.displayName}"
-                              onload="Joe.loadedPlaceholderReplaceImg(this, 'AvatarImg')"
-                              onerror="Joe.errorImg(this, 'ErrAvatarImg')"
+                              onload="Virelo.loadedPlaceholderReplaceImg(this, 'AvatarImg')"
+                              onerror="Virelo.errorImg(this, 'ErrAvatarImg')"
                             />
                             <div class="nickname" th:text="${result.spec.owner.displayName}"></div>
                             <div
@@ -136,10 +136,10 @@
                               class="avatar lazyload"
                               th:src="${theme.config.blogger.lazyload_avatar}"
                               alt="用户头像"
-                              th:data-src="${result.owner.avatar ?: (theme.config.blogger.default_avatar ?: '/themes/theme-Joe3/assets/img/transparent-placeholder.png')}"
+                              th:data-src="${result.owner.avatar ?: (theme.config.blogger.default_avatar ?: '/themes/theme-Virelo/assets/img/transparent-placeholder.png')}"
                               th:data-text-avatar="${result.spec.owner.displayName}"
-                              onload="Joe.loadedPlaceholderReplaceImg(this, 'AvatarImg')"
-                              onerror="Joe.errorImg(this, 'ErrAvatarImg')"
+                              onload="Virelo.loadedPlaceholderReplaceImg(this, 'AvatarImg')"
+                              onerror="Virelo.errorImg(this, 'ErrAvatarImg')"
                             />
                             <div class="nickname" th:text="${result.spec.owner.displayName}"></div>
                             <div
@@ -160,9 +160,9 @@
                   <th:block
                     th:if="${theme.config.basic.comment_option == 'waline'} and ${#strings.trim(theme.config.basic.waline.waline_serverURL) !=''}"
                   >
-                    <ul class="joe_leaving-list" id="waline-leaving"></ul>
+                    <ul class="virelo_leaving-list" id="waline-leaving"></ul>
                     <style>
-                      .joe_leaving-list img {
+                      .virelo_leaving-list img {
                         display: inline-block;
                         height: 24px;
                         max-width: 100%;
@@ -196,7 +196,7 @@
                             return `<li class="item">
               <div class="user">
                 <img class="avatar lazyload" src="${ThemeConfig.lazyload_avatar}" alt="用户头像"
-                     data-src="${comment.avatar || '/themes/theme-Joe3/assets/img/transparent-placeholder.png'}" data-text-avatar="${comment.nick}" onload="Joe.loadedPlaceholderReplaceImg(this, 'AvatarImg')" onerror="Joe.errorImg(this, 'ErrAvatarImg')" />
+                     data-src="${comment.avatar || '/themes/theme-Virelo/assets/img/transparent-placeholder.png'}" data-text-avatar="${comment.nick}" onload="Virelo.loadedPlaceholderReplaceImg(this, 'AvatarImg')" onerror="Virelo.errorImg(this, 'ErrAvatarImg')" />
                 <div class="nickname" >${comment.nick}</div>
                 <div class="date" >${commentTime}</div>
               </div>
@@ -214,20 +214,20 @@
                     </script>
                   </th:block>
 
-                  <div class="joe_leaving-none tpl">暂无留言，期待第一个脚印。</div>
+                  <div class="virelo_leaving-none tpl">暂无留言，期待第一个脚印。</div>
                 </div>
               </article>
             </div>
             <th:block
               th:if="${theme.config.other.enable_clean_mode != true} and ${theme.config.post.enable_comment}"
             >
-              <div class="joe_comment">
+              <div class="virelo_comment">
                 <th:block
                   th:if="${#annotations.getOrDefault(singlePage, 'enable_comment', 'true') != 'true'}"
                 >
-                  <div class="joe_comment__close">
+                  <div class="virelo_comment__close">
                     <svg
-                      class="joe_comment__close-icon"
+                      class="virelo_comment__close-icon"
                       viewBox="0 0 1024 1024"
                       xmlns="http://www.w3.org/2000/svg"
                       width="18"
@@ -252,10 +252,10 @@
             <th:block
               th:if="${theme.config.other.enable_clean_mode == true} or ${theme.config.post.enable_comment !=true}"
             >
-              <div class="joe_comment">
-                <div class="joe_comment__close">
+              <div class="virelo_comment">
+                <div class="virelo_comment__close">
                   <svg
-                    class="joe_comment__close-icon"
+                    class="virelo_comment__close-icon"
                     viewBox="0 0 1024 1024"
                     xmlns="http://www.w3.org/2000/svg"
                     width="18"
