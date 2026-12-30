@@ -94,7 +94,7 @@ const commonContext = {
 	initFooter() {
 		if (!ThemeConfig.enable_footer || ThemeConfig.footer_position !== "fixed")
 			return;
-		$("#Joe").css("margin-bottom", $(".virelo_footer").height() + 30);
+		$("#Virelo").css("margin-bottom", $(".virelo_footer").height() + 30);
 	},
 	/* 初始化评论主题 */
 	initCommentTheme() {
