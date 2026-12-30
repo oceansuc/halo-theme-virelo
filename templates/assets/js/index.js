@@ -291,7 +291,12 @@ const homeContext = {
 		$(document).ready(() => {
 			const $domLoadContainer = $(".virelo_load_container");
 			$domLoadContainer.on('click','.virelo_load', async function () {
-				const lastItemTop = document.querySelector(".virelo_list__item:last-child").offsetTop;
+				const lastItem = document.querySelector(".virelo_list__item:last-child");
+				if (!lastItem) {
+					console.warn("Virelo: 无法加载更多文章，当前文章列表为空。");
+					return;
+				}
+				const lastItemTop = lastItem.offsetTop;
 				const $domLoad = $(".virelo_load");
 				this.domNext = $domLoad.attr('data-next');
 				// console.log(this.domNext)
@@ -308,7 +313,7 @@ const homeContext = {
 						const postListNewElements = doc.querySelectorAll(".virelo_list .virelo_list__item");
 						// console.log(postListNewElements)
 
-						if (postListNewElements && postListNewElements.length > 0) {
+						if (postListElement && postListNewElements && postListNewElements.length > 0) {
 							postListNewElements.forEach((element) => {
 								postListElement.appendChild(element.cloneNode(true));
 							});
