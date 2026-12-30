@@ -34,12 +34,9 @@ Virelo 注重清晰的阅读体验、灵活的后台配置与桌面及移动设�
 
 ## 安装
 
-1. 在 [Virelo 项目仓库](https://github.com/oceansuc/halo-theme-virelo)下载源码压缩包。
-2. 进入 Halo 后台的「外观 → 主题」。
-3. 使用主题安装入口上传主题包。
-4. 启用 Virelo，进入主题设置，根据站点需求完成配置。
-
-如果当前 Halo 版本不支持直接安装源码压缩包，请先使用项目提供的构建流程生成主题安装包。
+1. 从项目的 Releases 下载 Virelo 主题安装包；也可以按下方「开发与构建」说明自行构建。
+2. 进入 Halo 后台「外观 → 主题」，使用主题安装入口上传安装包。
+3. 启用 Virelo，进入主题设置，根据站点需求完成配置。
 
 ## 配置说明
 
@@ -49,9 +46,16 @@ Virelo 注重清晰的阅读体验、灵活的后台配置与桌面及移动设�
 - 自定义标签的使用方法请查看[自定义标签文档](docs/docs/theme-style/custom-labels.md)。
 - 切换主题或升级前，建议备份 Halo 数据及主题配置。
 
-## 开发
+## 开发与构建
 
-项目使用 Gradle 构建，Gradle 项目名称为 `halo-theme-virelo`。构建任务和主题打包方式以仓库中的 Gradle 配置及 Halo 主题项目规范为准。
+项目使用 pnpm 管理前端构建依赖，使用 Rolldown 编译主题脚本与样式，并通过 `@halo-dev/theme-package-cli` 生成 Halo 主题安装包。
+
+```bash
+pnpm install --frozen-lockfile
+pnpm build
+```
+
+构建命令会先执行资源编译，再调用 `theme-package` 打包。请使用命令实际生成的主题包安装到 Halo；不要将 Gradle 生成的 JAR 当作主题安装包。
 
 ## 文档
 
