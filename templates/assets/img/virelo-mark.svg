@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Virelo</title>
+  <rect width="128" height="128" rx="28" fill="#14243A"/>
+  <path d="M22 29h23l20 47 20-47h23L75 101H55L22 29Z" fill="#F4F8FB"/>
+  <path d="M63 76 83 29h22L84 76H63Z" fill="#12B8A6"/>
+  <circle cx="103" cy="91" r="6" fill="#12B8A6"/>
+</svg>
