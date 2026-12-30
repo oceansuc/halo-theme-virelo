@@ -2,49 +2,40 @@ import { defineConfig } from 'vitepress'
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
-  title: "Halo-theme-Joe3",
-  description: "Halo-theme-Joe3 base docs",
-  base: '/theme-Joe3/',
+  title: 'Virelo',
+  description: 'Virelo — a modern, responsive Halo blog theme.',
+  base: '/halo-theme-virelo/',
   themeConfig: {
-    // https://vitepress.dev/reference/default-theme-config
     search: {
       provider: 'local'
     },
     nav: [
-      { text: 'Home', link: '/' },
-      { text: 'Demo', link: 'https://www.jiewen.run/?preview-theme=theme-Joe3' }
+      { text: '首页', link: '/' },
+      { text: 'GitHub', link: 'https://github.com/oceansuc/halo-theme-virelo' }
     ],
-
     sidebar: [
       {
-        text: '开始',
+        text: '开始使用',
         items: [
-          { text: '介绍', link: '/guide/what-is-joe3' },
+          { text: '主题介绍', link: '/guide/what-is-virelo' }
         ],
         collapsible: true,
-        collapsed: true
+        collapsed: false
       },
       {
         text: '功能',
         items: [
-          { text: '自定义标签', link: '/theme-style/custom-labels' },
+          { text: '自定义标签', link: '/theme-style/custom-labels' }
         ],
         collapsible: true,
-        collapsed: true
+        collapsed: false
       }
     ],
-
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/jiewenhuang/halo-theme-joe3.0' }
+      { icon: 'github', link: 'https://github.com/oceansuc/halo-theme-virelo' }
     ],
     editLink: {
-      pattern: ({ filePath }) => {
-        if (filePath.startsWith('packages/')) {
-          return `https://github.com/jiewenhuang/halo-theme-joe3.0/tree/main/docs/docs/${filePath}`
-        } else {
-          return `https://github.com/jiewenhuang/halo-theme-joe3.0/tree/main/docs/docs/${filePath}`
-        }
-      }
+      pattern: 'https://github.com/oceansuc/halo-theme-virelo/edit/main/docs/docs/:path'
     },
     lastUpdated: true
   }
