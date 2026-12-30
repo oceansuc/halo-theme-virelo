@@ -2,11 +2,11 @@
 <html th:lang="${#locale.toLanguageTag}" xmlns:th="http://www.thymeleaf.org">
   <th:block th:fragment="footer">
     <footer
-      class="joe_footer"
+      class="virelo_footer"
       th:classappend="|${theme.config.footer.footer_position == 'fixed'? 'fixed' :''} ${theme.config.footer.enable_full_footer ? 'full' :''} |"
     >
       <div
-        class="joe_container"
+        class="virelo_container"
         th:classappend="${theme.config.footer.enable_rss == false} and ${theme.config.footer.enable_sitemap ==false} ?'central':''"
       >
         <div class="item">
@@ -68,7 +68,7 @@
                     th:class="${theme.config.footer.driven_by}"
                     th:src="@{/assets/img/cloud}+'/'+${theme.config.footer.driven_by}+'.svg'"
                     alt="云服务商"
-                    onerror="Joe.errorImg(this, 'LoadFailedImg')"
+                    onerror="Virelo.errorImg(this, 'LoadFailedImg')"
                   />
                 </a>
                 提供云服务
@@ -86,7 +86,7 @@
                     th:class="${theme.config.footer.driven_by}"
                     th:src="@{/assets/img/cloud}+'/'+${theme.config.footer.driven_by}+'.svg'"
                     alt="云服务商"
-                    onerror="Joe.errorImg(this, 'LoadFailedImg')"
+                    onerror="Virelo.errorImg(this, 'LoadFailedImg')"
                   /> </a
                 >提供云服务
               </p>
@@ -103,7 +103,7 @@
                     th:class="${theme.config.footer.driven_by}"
                     th:src="@{/assets/img/cloud}+'/'+${theme.config.footer.driven_by}+'.svg'"
                     alt="云服务商"
-                    onerror="Joe.errorImg(this, 'LoadFailedImg')"
+                    onerror="Virelo.errorImg(this, 'LoadFailedImg')"
                   /> </a
                 >提供云服务
               </p>
@@ -116,7 +116,7 @@
                     th:class="${theme.config.footer.driven_by}"
                     th:src="@{/assets/img/cloud}+'/'+${theme.config.footer.driven_by}+'.svg'"
                     alt="云服务商"
-                    onerror="Joe.errorImg(this, 'LoadFailedImg')"
+                    onerror="Virelo.errorImg(this, 'LoadFailedImg')"
                   /> </a
                 >提供云服务
               </p>
@@ -129,7 +129,7 @@
                     th:class="${theme.config.footer.driven_by}"
                     th:src="@{/assets/img/cloud}+'/'+${theme.config.footer.driven_by}+'.svg'"
                     alt="云服务商"
-                    onerror="Joe.errorImg(this, 'LoadFailedImg')"
+                    onerror="Virelo.errorImg(this, 'LoadFailedImg')"
                   /> </a
                 >提供云服务
               </p>
@@ -146,7 +146,7 @@
                     th:class="${theme.config.footer.driven_by}"
                     th:src="@{/assets/img/cloud}+'/'+${theme.config.footer.driven_by}+'.svg'"
                     alt="云服务商"
-                    onerror="Joe.errorImg(this, 'LoadFailedImg')"
+                    onerror="Virelo.errorImg(this, 'LoadFailedImg')"
                   /> </a
                 >提供云服务
               </p>
@@ -159,7 +159,7 @@
                     th:class="${theme.config.footer.driven_by}"
                     th:src="@{/assets/img/cloud}+'/'+${theme.config.footer.driven_by}+'.svg'"
                     alt="云服务商"
-                    onerror="Joe.errorImg(this, 'LoadFailedImg')"
+                    onerror="Virelo.errorImg(this, 'LoadFailedImg')"
                   /> </a
                 >提供云服务
               </p>
@@ -179,7 +179,7 @@
                     th:class="${theme.config.footer.driven_by}"
                     th:src="${theme.config.footer.driven_by_custom_img}"
                     alt="云服务商"
-                    onerror="Joe.errorImg(this, 'LoadFailedImg')"
+                    onerror="Virelo.errorImg(this, 'LoadFailedImg')"
                   /> </a
                 >提供云服务
               </p>
@@ -187,12 +187,12 @@
           </th:block>
           <th:block th:if="${theme.config.footer.enable_birthday}">
             <div class="site_life">
-              <i class="joe-font joe-icon-jiasu"></i>已运行&nbsp;<strong class="joe_run__day"
+              <i class="joe-font joe-icon-jiasu"></i>已运行&nbsp;<strong class="virelo_run__day"
                 >00</strong
               >
-              天 <strong class="joe_run__hour">00</strong> 时
-              <strong class="joe_run__minute">00</strong> 分
-              <strong class="joe_run__second">00</strong> 秒
+              天 <strong class="virelo_run__hour">00</strong> 时
+              <strong class="virelo_run__minute">00</strong> 分
+              <strong class="virelo_run__second">00</strong> 秒
             </div>
           </th:block>
           <th:block
