@@ -142,19 +142,21 @@
       type="text/javascript"
       th:if="${theme.config.home.enable_auto_ajax} and ${theme.config.home.enable_index_list_ajax}"
     >
-      const ob = new IntersectionObserver(
-        (entries) => {
-          const domClick = document.querySelector('.virelo_load');
-          if (entries[0].isIntersecting) {
-            domClick.click();
-          }
-        },
-        {
-          threshold: 1,
-        }
-      );
       const loading = document.querySelector('.virelo_load_container');
-      ob.observe(loading);
+      const domClick = document.querySelector('.virelo_load');
+      if (loading && domClick) {
+        const ob = new IntersectionObserver(
+          (entries) => {
+            if (entries[0]?.isIntersecting) {
+              domClick.click();
+            }
+          },
+          {
+            threshold: 1,
+          }
+        );
+        ob.observe(loading);
+      }
     </script>
     <halo:footer />
   </th:block>
