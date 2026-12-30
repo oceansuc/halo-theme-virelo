@@ -1,10 +1,10 @@
 <!doctype html>
 <html th:lang="${#locale.toLanguageTag}" xmlns:th="http://www.thymeleaf.org">
   <th:block th:fragment="article">
-    <div class="joe_index__article">
-      <div class="joe_index__title">
+    <div class="virelo_index__article">
+      <div class="virelo_index__title">
         <ul
-          class="joe_index__title-title passage-list-tabs${(settings.enable_index_list_ajax!=true)?then(' default','')}"
+          class="virelo_index__title-title passage-list-tabs${(settings.enable_index_list_ajax!=true)?then(' default','')}"
         >
           <li class="item active" data-type="1">最新文章</li>
           <th:block th:if="${theme.config.home.enable_index_list_ajax}">
@@ -15,7 +15,7 @@
           </th:block>
         </ul>
         <th:block th:if="${not #lists.isEmpty(theme.config.social.qq_group)}">
-          <div class="joe_index__title-notice">
+          <div class="virelo_index__title-notice">
             <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" width="20" height="20">
               <path
                 d="M656.261 347.208a188.652 188.652 0 1 0 0 324.05v-324.05z"
@@ -35,7 +35,7 @@
           </div>
         </th:block>
       </div>
-      <div class="joe_index__list">
+      <div class="virelo_index__list">
         <!-- <#if settings.enable_index_list_ajax==false>
     <#include "../macro/list_index.ftl" />
     <@list_index />
