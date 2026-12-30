@@ -42,7 +42,7 @@ const colors = [
 ]; // 定义你的颜色数组
 const random = (min, max) =>
 	Math.floor(Math.random() * (max - min + 1)) + min;
-const $el = $(".joe_leaving-list");
+const $el = $(".virelo_leaving-list");
 const maxWidth = $el.width();
 const maxHeight = $el.height();
 const radius1 = [
@@ -67,7 +67,7 @@ const radius2 = [
 	"400px 40px",
 	"500px 40px",
 ];
-$(".joe_leaving-list .item").each((index, item) => {
+$(".virelo_leaving-list .item").each((index, item) => {
 	const zIndex = random(1, 99);
 	const background = colors[random(0, colors.length - 1)];
 	const width = Math.ceil($(item).width());
