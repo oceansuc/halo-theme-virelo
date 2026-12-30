@@ -6,7 +6,7 @@
 >
   <th:block th:fragment="content">
     <body>
-      <div id="Joe" th:with="categories = ${categoryFinder.listAll()}">
+      <div id="Virelo" th:with="categories = ${categoryFinder.listAll()}">
         <th:block th:replace="~{modules/macro/navbar :: navbar}" />
         <!--          首页大图-->
         <th:block th:if="${theme.config.beauty.enable_big_banner}">
