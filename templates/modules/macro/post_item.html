@@ -2,7 +2,7 @@
 <html th:lang="${#locale.toLanguageTag}" xmlns:th="https://www.thymeleaf.org">
   <th:block th:fragment="post_item">
     <li
-      th:class="'joe_list__item default ' + ${htmlType == 'index' ? 'animated wow' : ''} + ${htmlType == 'index' ? ' data-wow-delay=&quot;0.' + iteration.index + 's&quot;' : ''}"
+      th:class="'virelo_list__item default ' + ${htmlType == 'index' ? 'animated wow' : ''} + ${htmlType == 'index' ? ' data-wow-delay=&quot;0.' + iteration.index + 's&quot;' : ''}"
       th:style="'animation-delay: '+${'0.'+iteration.index}+'s;'"
     >
       <th:block th:if="${theme.config.home.enable_post_thumbnail}">
@@ -30,13 +30,13 @@
               sizes="(max-width: 1600px) 100vw, 1600px"
               th:src="${theme.config.home.lazyload_thumbnail}"
               th:alt="${post.spec.title}"
-              onerror="Joe.errorImg(this, 'HomeErrImg')"
+              onerror="Virelo.errorImg(this, 'HomeErrImg')"
             />
           </th:block>
           <time th:datetime="${#dates.format(post.spec.publishTime,'yyyy-MM-dd')}"
             >[[${#dates.format(post.spec.publishTime,'yyyy-MM-dd')}]]</time
           >
-          <i class="joe-font joe-icon-picture"></i>
+          <i class="virelo-font virelo-icon-picture"></i>
         </a>
       </th:block>
       <div class="information">
@@ -63,17 +63,17 @@
         <div class="meta">
           <ul class="items">
             <li>[[${#dates.format(post.spec.publishTime,'yyyy-MM-dd')}]]</li>
-            <li><i class="joe-font joe-icon-eye"></i>[[${post.stats.visit}]]</li>
+            <li><i class="virelo-font virelo-icon-eye"></i>[[${post.stats.visit}]]</li>
             <th:block
               th:if="${theme.config.basic.comment_option == 'default'} or ${#strings.trim(theme.config.basic.waline.waline_serverURL) ==''}"
             >
-              <li><i class="joe-font joe-icon-message"></i>[[${post.stats.comment}]]</li>
+              <li><i class="virelo-font virelo-icon-message"></i>[[${post.stats.comment}]]</li>
             </th:block>
             <th:block
               th:if="${theme.config.basic.comment_option == 'waline'} and ${#strings.trim(theme.config.basic.waline.waline_serverURL) !=''}"
             >
               <li>
-                <i class="joe-font joe-icon-message"></i
+                <i class="virelo-font virelo-icon-message"></i
                 ><span class="waline-comment-count" th:data-path="${post.status.permalink}">0</span>
               </li>
               <script type="module" th:inline="javascript">
@@ -88,7 +88,7 @@
                 });
               </script>
             </th:block>
-            <li><i class="joe-font joe-icon-dianzan"></i>[[${post.stats.upvote}]]</li>
+            <li><i class="virelo-font virelo-icon-dianzan"></i>[[${post.stats.upvote}]]</li>
           </ul>
           <th:block th:if="${not #lists.isEmpty(post.categories)}">
             <ul class="categories">
