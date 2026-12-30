@@ -2,7 +2,7 @@
 <html th:lang="${#locale.toLanguageTag}" xmlns:th="http://www.thymeleaf.org">
   <th:block
     th:fragment="tail"
-    th:with="source_link=${(#strings.trim(theme.config.basic.source_link) !='' && theme.config.basic.enable_source_link)? theme.config.basic.source_link : '/themes/theme-Joe3'}"
+    th:with="source_link=${(#strings.trim(theme.config.basic.source_link) !='' && theme.config.basic.enable_source_link)? theme.config.basic.source_link : '/themes/theme-Virelo'}"
   >
     <!--    ===== 引入脚本 start ===== -->
     <!--    <th:block th:if="${htmlType == 'index' && theme.config.home.enable_index_list_effect == true} or ${htmlType == 'journals' && theme.config.journals.enable_journal_effect == true} or ${htmlType == 'photos' && theme.config.photos.enable_photos_effect == true}">-->
@@ -144,7 +144,7 @@
     >
       const ob = new IntersectionObserver(
         (entries) => {
-          const domClick = document.querySelector('.joe_load');
+          const domClick = document.querySelector('.virelo_load');
           if (entries[0].isIntersecting) {
             domClick.click();
           }
@@ -153,7 +153,7 @@
           threshold: 1,
         }
       );
-      const loading = document.querySelector('.joe_load_container');
+      const loading = document.querySelector('.virelo_load_container');
       ob.observe(loading);
     </script>
     <halo:footer />
