@@ -55,7 +55,7 @@ pnpm install --frozen-lockfile
 pnpm build
 ```
 
-构建命令会先执行资源编译，再调用 `theme-package` 打包。请使用命令实际生成的主题包安装到 Halo；不要将 Gradle 生成的 JAR 当作主题安装包。
+构建命令会先执行资源编译，再调用 `theme-package` 打包。当前 `theme.yaml` 版本为 `1.5.0`，默认生成的安装包为 `dist/theme-Virelo-1.5.0.zip`。ZIP 根目录应直接包含 `theme.yaml`、`settings.yaml`、`annotation-setting.yaml`、`LICENSE` 和 `templates/`。请上传该 ZIP 到 Halo；不要上传 GitHub 源码 ZIP，也不要将 Gradle JAR 当作主题安装包。
 
 ## 文档
 
