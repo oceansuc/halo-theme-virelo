@@ -2,8 +2,8 @@
 const journalContext = {
 	/* 激活列表特效 */
 	initEffect() {
-		$(".joe_loading").remove();
-		$(".joe_journals__list").removeClass("hidden");
+		$(".virelo_loading").remove();
+		$(".virelo_journals__list").removeClass("hidden");
 		if (!ThemeConfig.enable_journal_effect) return;
 		new WOW({
 			boxClass: "wow",
@@ -16,7 +16,7 @@ const journalContext = {
 
 	/* 日志发布时间格式化 */
 	formatTime() {
-		const $allJournalTime = $(".joe_journal-posttime");
+		const $allJournalTime = $(".virelo_journal-posttime");
 		$allJournalTime.each(function () {
 			const $this = $(this);
 			$this.html(Utils.timeAgo($this.text()));
@@ -25,7 +25,7 @@ const journalContext = {
 	/* 点赞 */
 	initLike() {
 		if (!ThemeConfig.enable_like_journal) return;
-		const $allItems = $(".joe_journal__item");
+		const $allItems = $(".virelo_journal__item");
 		if ($allItems.length) {
 			$allItems.each(function (_, item) {
 				const $this = $(this);
@@ -120,12 +120,12 @@ const journalContext = {
 	initExpander() {
 		$(".journal_content_expander i").on("click", function (e) {
 			e.stopPropagation();
-			$(this).parents(".joe_journal_body").toggleClass("open");
+			$(this).parents(".virelo_journal_body").toggleClass("open");
 		});
 	},
 	/* 日志块折叠 */
 	foldBlock() {
-		const $allBlocks = $(".joe_journal_body .content-wrp");
+		const $allBlocks = $(".virelo_journal_body .content-wrp");
 		$allBlocks.each(function () {
 			const $this = $(this);
 			if (
