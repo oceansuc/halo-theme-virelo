@@ -372,7 +372,7 @@ const postContext = {
 			}
 		};
 		toggleAsideMenu();
-		window.addEventListener("resize", Utils.throttle(toggleAsideMenu), 500);
+		window.addEventListener("resize", Utils.throttle(toggleAsideMenu, 500));
 	},
 	/* 阅读进度条 */
 	initProgress() {
