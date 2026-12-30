@@ -10,7 +10,7 @@ $(document).ready(function(){
     const totalPage = document.querySelector('#image-grid').getAttribute('data-total')
 
     const baseUrl = ThemeConfig.blog_url;
-    const loadingIndicator = document.querySelector('.joe_loading');
+    const loadingIndicator = document.querySelector('.virelo_loading');
 
 function loadRealImages(){
     // 创建 Intersection Observer 实例
@@ -45,7 +45,7 @@ loadRealImages()
     const loadPageData = async function() {
         const url = baseUrl + '/photos/page/' + page;
         if(page>totalPage){
-            document.querySelector('.joe_loading').remove()
+            document.querySelector('.virelo_loading').remove()
             return
 
         }
@@ -64,7 +64,7 @@ loadRealImages()
                     loadRealImages()
                     page++
                     if(page>totalPage){
-                        document.querySelector('.joe_loading').remove()
+                        document.querySelector('.virelo_loading').remove()
 
                     }
                 }
@@ -85,7 +85,7 @@ loadRealImages()
 
     observerForLoading.observe(loadingIndicator);
 
-    $('.joe_photos__filter li').on('click', function() {
+    $('.virelo_photos__filter li').on('click', function() {
         const filterValue = $(this).attr('data-sjslink');
         $(this).addClass('active').siblings().removeClass('active');
         $grid.isotope({
