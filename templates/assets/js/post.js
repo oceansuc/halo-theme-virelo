@@ -9,12 +9,12 @@ const postContext = {
 	// 	)
 	// 		return;
 	// 	postContext.limited = true;
-	// 	const $article = $(".page-post .joe_detail__article");
+	// 	const $article = $(".page-post .virelo_detail__article");
 	// 	const $content = $("#post-inner");
-	// 	const $hideMark = $(".page-post .joe_read_limited");
+	// 	const $hideMark = $(".page-post .virelo_read_limited");
 	// 	const clientHeight =
 	// 		document.documentElement.clientHeight || document.body.clientHeight;
-	// 	const cid = $(".joe_detail").attr("data-cid");
+	// 	const cid = $(".virelo_detail").attr("data-cid");
 	//
 	// 	// 移除限制
 	// 	const removeLimit = () => {
@@ -80,11 +80,11 @@ const postContext = {
 			return;
 
 		const curl = location.href;
-		const author = $(".joe_detail").attr("data-author");
-		const postTitle = $(".joe_detail .joe_detail__title").text();
+		const author = $(".virelo_detail").attr("data-author");
+		const postTitle = $(".virelo_detail .virelo_detail__title").text();
 		const postDescription = $('html head meta[name=description]').attr('content');
 
-		$(".joe_detail__article").on("copy", function (e) {
+		$(".virelo_detail__article").on("copy", function (e) {
 			const selection = window.getSelection();
 			const selectionText = selection.toString().replace(/<已自动折叠>/g, "");
 
@@ -168,16 +168,16 @@ const postContext = {
 		if (
 			PageAttrs.metas_enable_like === "false" ||
 			!ThemeConfig.enable_like ||
-			!$(".joe_detail__agree").length
+			!$(".virelo_detail__agree").length
 		)
 			return;
-		const cid = $(".joe_detail").attr("data-cid");
-		const clikes = +($(".joe_detail").attr("data-clikes") || 0);
+		const cid = $(".virelo_detail").attr("data-cid");
+		const clikes = +($(".virelo_detail").attr("data-clikes") || 0);
 		let agreeArr = localStorage.getItem(encryption("agree"))
 			? JSON.parse(decrypt(localStorage.getItem(encryption("agree"))))
 			: [];
 		let flag = agreeArr.includes(cid);
-		const $icons = $(".joe_detail__agree, .post-operate-like");
+		const $icons = $(".virelo_detail__agree, .post-operate-like");
 		const $iconLike = $icons.find(".icon-like");
 		const $iconUnlike = $icons.find(".icon-unlike");
 		const $likeNum = $icons.find(".nums");
@@ -267,16 +267,16 @@ const postContext = {
 
 		// 渲染TOC&处理相关交互
 		const $html = $("html");
-		const $mask = $(".joe_header__mask");
-		const $btn_mobile_toc = $(".joe_action .toc");
-		const $mobile_toc = $(".joe_header__toc");
+		const $mask = $(".virelo_header__mask");
+		const $btn_mobile_toc = $(".virelo_action .toc");
+		const $mobile_toc = $(".virelo_header__toc");
 		const $tocContainer = $("#js-toc");
 		const $tocMobileContainer = $("#js-toc-mobile");
 
 		// 初始化TOC
 		tocbot.init({
-			tocSelector: Joe.isMobile ? "#js-toc-mobile" : "#js-toc",
-			contentSelector: ".joe_detail__article",
+			tocSelector: Virelo.isMobile ? "#js-toc-mobile" : "#js-toc",
+			contentSelector: ".virelo_detail__article",
 			ignoreSelector: ".js-toc-ignore",
 			headingSelector: "h1,h2,h3,h4,h5,h6",
 			collapseDepth: +(PageAttrs.metas_toc_depth || ThemeConfig.toc_depth || 0),
@@ -292,7 +292,7 @@ const postContext = {
 			// disableTocScrollSync: false,
 			onClick: function (e) {
 				// console.log(e);
-				if (Joe.isMobile) {
+				if (Virelo.isMobile) {
 					// 更新移动端toc文章滚动位置
 					$html.removeClass("disable-scroll");
 					$mobile_toc.removeClass("active");
@@ -316,7 +316,7 @@ const postContext = {
 		});
 
 		// 无菜单数据
-		if (Joe.isMobile) {
+		if (Virelo.isMobile) {
 			!$tocMobileContainer.children().length &&
 			$tocMobileContainer.html(
 				"<div class=\"toc-nodata\"><em></em>暂无目录</div>"
@@ -327,7 +327,7 @@ const postContext = {
 		}
 
 		// 移动端toc菜单交互
-		if (Joe.isMobile) {
+		if (Virelo.isMobile) {
 			$btn_mobile_toc.show();
 			$btn_mobile_toc.on("click", () => {
 				window.sessionStorage.setItem("lastScroll", $html.scrollTop());
@@ -343,8 +343,8 @@ const postContext = {
 	initAsideOperate() {
 		// 评论
 		$(".post-operate-comment").on("click", function (e) {
-			const $comment = document.querySelector(".joe_comment");
-			const $header = document.querySelector(".joe_header");
+			const $comment = document.querySelector(".virelo_comment");
+			const $header = document.querySelector(".virelo_header");
 			if (!$comment || !$header) return;
 			e.stopPropagation();
 			if (!Boolean(document.querySelector('[id*="comment-"]'))&& !Boolean(document.querySelector("#waline"))) {
@@ -356,13 +356,13 @@ const postContext = {
 		});
 
 		// 判断是否需要隐藏菜单
-		if (Joe.isMobile) return;
+		if (Virelo.isMobile) return;
 		const $asideEl = $(".aside_operations");
 		const $operateEl = $(
-			".joe_detail__agree,.joe_detail__operate-share,.joe_detail__operate .joe_donate"
+			".virelo_detail__agree,.virelo_detail__operate-share,.virelo_detail__operate .virelo_donate"
 		);
 		const toggleAsideMenu = (e) => {
-			const offsetLeft = $(".joe_post")[0].getBoundingClientRect().left;
+			const offsetLeft = $(".virelo_post")[0].getBoundingClientRect().left;
 			if (offsetLeft < 75) {
 				$asideEl.hide();
 				$operateEl.show();
@@ -378,7 +378,7 @@ const postContext = {
 	initProgress() {
 		if (!ThemeConfig.enable_progress_bar) return;
 		$(window).off("scroll");
-		const progress_bar = $(".joe_progress_bar");
+		const progress_bar = $(".virelo_progress_bar");
 		let win_h, body_h, sHeight;
 		const updateProgress = (p) => progress_bar.css("width", p * 100 + "%");
 		$(window).on("scroll", function (e) {
@@ -394,19 +394,19 @@ const postContext = {
 	},
 	/* 文章视频模块 */
 	initVideo() {
-		if ($(".joe_detail__article-video").length) {
-			const player = $(".joe_detail__article-video .play iframe").attr(
+		if ($(".virelo_detail__article-video").length) {
+			const player = $(".virelo_detail__article-video .play iframe").attr(
 				"data-player"
 			);
-			$(".joe_detail__article-video .episodes .item").on("click", function (e) {
+			$(".virelo_detail__article-video .episodes .item").on("click", function (e) {
 				e.stopPropagation();
 				$(this).addClass("active").siblings().removeClass("active");
 				const url = $(this).attr("data-src");
-				$(".joe_detail__article-video .play iframe").attr({
+				$(".virelo_detail__article-video .play iframe").attr({
 					src: player + url,
 				});
 			});
-			$(".joe_detail__article-video .episodes .item").first().click();
+			$(".virelo_detail__article-video .episodes .item").first().click();
 		}
 	},
 	/*跳转到指定评论 */
@@ -448,9 +448,9 @@ const postContext = {
 	},
 	/* TODO:密码保护文章，输入密码访问 */
 	// initArticleProtect() {
-	//   const cid = $(".joe_detail").attr("data-cid");
+	//   const cid = $(".virelo_detail").attr("data-cid");
 	//   let isSubmit = false;
-	//   $(".joe_detail__article-protected").on("submit", function (e) {
+	//   $(".virelo_detail__article-protected").on("submit", function (e) {
 	//     e.preventDefault();
 	//     const url = $(this).attr("action") + "&time=" + new Date();
 	//     const protectPassword = $(this).find("input[type=\"password\"]").val();
@@ -477,7 +477,7 @@ const postContext = {
 	//         if (!/Joe/.test(res)) {
 	//           Qmsg.warning(str.textContent.trim() || "");
 	//           isSubmit = false;
-	//           $(".joe_comment__respond-form .foot .submit button").html(
+	//           $(".virelo_comment__respond-form .foot .submit button").html(
 	//             "发表评论"
 	//           );
 	//         } else {
