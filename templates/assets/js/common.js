@@ -20,7 +20,7 @@ const commonContext = {
 		$icon_dark[`${local_theme === "light" ? "add" : "remove"}Class`]("active");
 
 		// 手动切换
-		$(".joe_action_item.mode").on("click", function (e) {
+		$(".virelo_action_item.mode").on("click", function (e) {
 			e.stopPropagation();
 			try {
 				local_theme = localStorage.getItem("data-mode");
@@ -65,7 +65,7 @@ const commonContext = {
 	},
 	/* 导航条高亮 */
 	initNavbar() {
-		const $nav_menus = $(".joe_header__above-nav a");
+		const $nav_menus = $(".virelo_header__above-nav a");
 		const $nav_side_menus = $(".panel-side-menu .link");
 		let activeIndex = 0;
 		const { href, pathname } = location;
@@ -80,10 +80,10 @@ const commonContext = {
 		// 高亮PC端
 		const $curMenu = $nav_menus.eq(activeIndex);
 		$curMenu.addClass("current");
-		if ($curMenu.parents(".joe_dropdown").length) {
+		if ($curMenu.parents(".virelo_dropdown").length) {
 			$curMenu
-				.parents(".joe_dropdown")
-				.find(".joe_dropdown__link a")
+				.parents(".virelo_dropdown")
+				.find(".virelo_dropdown__link a")
 				.addClass("current");
 		}
 
@@ -94,16 +94,16 @@ const commonContext = {
 	initFooter() {
 		if (!ThemeConfig.enable_footer || ThemeConfig.footer_position !== "fixed")
 			return;
-		$("#Joe").css("margin-bottom", $(".joe_footer").height() + 30);
+		$("#Joe").css("margin-bottom", $(".virelo_footer").height() + 30);
 	},
 	/* 初始化评论主题 */
 	initCommentTheme() {
-		const bgaOpts = Joe.bloggerGenerateAvatarOpts;
+		const bgaOpts = Virelo.bloggerGenerateAvatarOpts;
 		if (
 			(bgaOpts.textColor && /var\(--([\w-]+)\)/.test(bgaOpts.textColor))
 			|| (bgaOpts.bgColor && /var\(--([\w-]+)\)/.test(bgaOpts.bgColor))
 		) { // 当配置的 theme.config.blogger.generate_avatar_opts textColor/bgColor 包含 var(--xxx) 时，需要更新 text avatar image
-			Joe.replaceAllTextAvatarImage();
+			Virelo.replaceAllTextAvatarImage();
 		}
 	},
 	/* 初始化代码区域，高亮 + 行号 + 折叠 + 复制 */
@@ -155,7 +155,7 @@ const commonContext = {
 				if (ThemeConfig.enable_code_expander) {
 					$item
 						.prepend(
-							"<i class=\"joe-font joe-icon-arrow-downb code-expander\" title=\"折叠/展开\"></i>"
+							"<i class=\"virelo-font virelo-icon-arrow-downb code-expander\" title=\"折叠/展开\"></i>"
 						)
 						.addClass("c_expander");
 					$item.find(".code-expander").on("click", function (e) {
@@ -173,7 +173,7 @@ const commonContext = {
 				if (ThemeConfig.enable_code_copy) {
 					const text = $item.find('code[class*="language-"]').text();
 					const span = $(
-						"<span class=\"copy-button\"><i class=\"joe-font joe-icon-copy\" title=\"复制代码\"></i></span>"
+						"<span class=\"copy-button\"><i class=\"virelo-font virelo-icon-copy\" title=\"复制代码\"></i></span>"
 					);
 					new ClipboardJS(span[0], {
 						// text: () => text + "\r\n\r\n" + ThemeConfig.copy_right_text,
@@ -207,7 +207,7 @@ const commonContext = {
 	},
 	/* 获取页面百度收录情况 */
 	initBaidu() {
-		if (!ThemeConfig.check_baidu_collect || !$("#joe_baidu_record").length)
+		if (!ThemeConfig.check_baidu_collect || !$("#virelo_baidu_record").length)
 			return;
 		Utils.request({
 			url: ThemeConfig.BASE_URL + "/halo-api/bd/iscollect",
@@ -219,11 +219,11 @@ const commonContext = {
 		})
 			.then((res) => {
 				if (res.data && res.data.collected) {
-					$("#joe_baidu_record").css("color", "#67c23a").html("已收录");
+					$("#virelo_baidu_record").css("color", "#67c23a").html("已收录");
 				} else {
 					/* 如果填写了Token，则自动推送给百度 */
 					if (ThemeConfig.baidu_token) {
-						$("#joe_baidu_record").html(
+						$("#virelo_baidu_record").html(
 							"<span style=\"color: #e6a23c\">未收录，推送中...</span>"
 						);
 						let _timer = setTimeout(function () {
@@ -239,11 +239,11 @@ const commonContext = {
 							})
 								.then((res) => {
 									if (res.data.success === 0) {
-										$("#joe_baidu_record").html(
+										$("#virelo_baidu_record").html(
 											"<span style=\"color: #f56c6c\">推送失败，请检查！</span>"
 										);
 									} else {
-										$("#joe_baidu_record").html(
+										$("#virelo_baidu_record").html(
 											"<span style=\"color: #67c23a\">推送成功！</span>"
 										);
 									}
@@ -258,7 +258,7 @@ const commonContext = {
 						const url = `https://ziyuan.baidu.com/linksubmit/url?sitename=${encodeURI(
 							window.location.href
 						)}`;
-						$("#joe_baidu_record").html(
+						$("#virelo_baidu_record").html(
 							`<a target="_blank" href="${url}" rel="noopener noreferrer nofollow" style="color: #f56c6c">未收录，提交收录</a>`
 						);
 					}
@@ -294,7 +294,7 @@ const commonContext = {
 	},
 	/* 渲染PDF */
 	initPDF() {
-		const $pdfs = $("joe-pdf");
+		const $pdfs = $("virelo-pdf");
 		if (!$pdfs.length) return;
 		$pdfs.each((_index, item) => {
 			const $item = $(item);
@@ -308,7 +308,7 @@ const commonContext = {
 				htmlStr = "<p>pdf地址未填写！</p>";
 			} else {
 				htmlStr = `
-      <div class="joe_pdf">
+      <div class="virelo_pdf">
         <iframe src="${ThemeConfig.BASE_RES_URL}/assets/lib/pdfjs/web/viewer.html?file=${options.src}" style="width:${options.width};height:${options.height}"></iframe>
       </div>`;
 			}
@@ -318,7 +318,7 @@ const commonContext = {
 	/* 全局返回顶 */
 	back2Top() {
 		if (!ThemeConfig.enable_back2top) return;
-		const $el = $(".joe_action_item.back2top");
+		const $el = $(".virelo_action_item.back2top");
 		const handleScroll = () => {
 			const scrollTop =
         document.documentElement.scrollTop || document.body.scrollTop;
@@ -340,7 +340,7 @@ const commonContext = {
 	},
 	/* 激活侧边栏人生倒计时 */
 	initTimeCount() {
-		if (Joe.isMobile || !$(".joe_aside__item.timelife").length) return;
+		if (Virelo.isMobile || !$(".virelo_aside__item.timelife").length) return;
 		let timelife = [
 			{
 				title: "今日已经过去",
@@ -422,12 +422,12 @@ const commonContext = {
 							</div>
 						</div>`;
 		});
-		$(".joe_aside__item.timelife .joe_aside__item-contain").html(htmlStr);
+		$(".virelo_aside__item.timelife .virelo_aside__item-contain").html(htmlStr);
 	},
 	/* 激活侧边栏天气 */
 	// initWeather() {
 	// 	if (
-	// 		Joe.isMobile ||
+	// 		Virelo.isMobile ||
     //   !ThemeConfig.enable_weather ||
     //   !ThemeConfig.weather_key ||
     //   !$("#he-plugin-simple").length
@@ -462,7 +462,7 @@ const commonContext = {
 	/* 激活侧边栏天气 */
 	initWeather() {
 		if (
-			Joe.isMobile ||
+			Virelo.isMobile ||
 	  !ThemeConfig.enable_weather ||
 	  !ThemeConfig.weather_token ||
 	  !$("#tp-weather-widget").length
@@ -485,7 +485,7 @@ const commonContext = {
 	initGallery() {
 		// 只对符合条件的图片开启预览功能
 		const $allImgs = $(
-			".page-post .joe_detail__article img:not([class]), .page-journals .joe_journal_block img:not([class]), .page-sheet img:not([class])"
+			".page-post .virelo_detail__article img:not([class]), .page-journals .virelo_journal_block img:not([class]), .page-sheet img:not([class])"
 		);
 		if (!$allImgs.length) return;
 		$allImgs.each(function () {
@@ -505,7 +505,7 @@ const commonContext = {
 
 		if (ThemeConfig.link_behavior !== "default") {
 			// 自定义行为（全局处理，不包括导航条和页脚，导航条可以在后台管理-菜单中配置）
-			$allLink = $(".joe_main_container a[href]"); // 页面中所有a标签
+			$allLink = $(".virelo_main_container a[href]"); // 页面中所有a标签
 
 			if (!$allLink.length) return;
 
@@ -528,7 +528,7 @@ const commonContext = {
 		} else {
 			// 主题默认行为（只处理了部分页面的a标签）
 			$allLink = $(
-				".page-post .joe_detail__article a[href], .joe_journal_body a[href], .page-sheet .joe_detail__article a[href]"
+				".page-post .virelo_detail__article a[href], .virelo_journal_body a[href], .page-sheet .virelo_detail__article a[href]"
 			); // 内容区域中所有a标签（文章/日志页）
 			if (!$allLink.length) return;
 
@@ -572,10 +572,10 @@ const commonContext = {
 		};
 
 		ThemeConfig[`${type}_cloud_type`] = document.getElementById(cloudElementId) ? '3d' : 'list';
-		ThemeConfig[`enable_${type}_cloud`] = document.querySelector('.joe_aside__item.tags-cloud') !== null;
+		ThemeConfig[`enable_${type}_cloud`] = document.querySelector('.virelo_aside__item.tags-cloud') !== null;
 
 		if (
-			Joe.isMobile ||
+			Virelo.isMobile ||
 			!ThemeConfig[`enable_${type}_cloud`] ||
 			ThemeConfig[`${type}_cloud_type`] !== "3d" ||
 			!$(listClass).length
@@ -624,8 +624,8 @@ const commonContext = {
 
 	/* 搜索框弹窗 */
 	// searchDialog() {
-	// 	const $result = $(".joe_header__above-search .result");
-	// 	$(".joe_header__above-search .input").on("click", function (e) {
+	// 	const $result = $(".virelo_header__above-search .result");
+	// 	$(".virelo_header__above-search .input").on("click", function (e) {
 	// 		e.stopPropagation();
 	// 		$result.addClass("active");
 	// 	});
@@ -635,8 +635,8 @@ const commonContext = {
 	// },
 	/* 激活全局下拉框 */
 	initDropMenu() {
-		$(".joe_dropdown").each(function (index, item) {
-			const menu = $(this).find(".joe_dropdown__menu");
+		$(".virelo_dropdown").each(function (index, item) {
+			const menu = $(this).find(".virelo_dropdown__menu");
 			const trigger = $(item).attr("trigger") || "click";
 			const placement = $(item).attr("placement") || $(this).height() || 0;
 			menu.css("top", placement);
@@ -658,14 +658,14 @@ const commonContext = {
 	},
 	/* 小屏幕伸缩侧边栏 */
 	drawerMobile() {
-		$(".joe_header__above-slideicon").on("click", function (e) {
+		$(".virelo_header__above-slideicon").on("click", function (e) {
 			e.stopPropagation();
 			/* 关闭搜索框 */
-			$(".joe_header__searchout").removeClass("active");
+			$(".virelo_header__searchout").removeClass("active");
 			/* 处理开启关闭状态 */
 			const $html = $("html");
-			const $mask = $(".joe_header__mask");
-			const $slide_out = $(".joe_header__slideout");
+			const $mask = $(".virelo_header__mask");
+			const $slide_out = $(".virelo_header__slideout");
 			if ($slide_out.hasClass("active")) {
 				$html.removeClass("disable-scroll");
 				$mask.removeClass("active slideout");
@@ -681,17 +681,17 @@ const commonContext = {
 	},
 	/* 小屏幕搜索框 */
 	// searchMobile() {
-	// 	$(".joe_header__above-searchicon").on("click", function (e) {
+	// 	$(".virelo_header__above-searchicon").on("click", function (e) {
 	// 		e.stopPropagation();
 	// 		SearchWidget.open();
 	//
 	// 		/* 关闭侧边栏 */
-	// 		$(".joe_header__slideout").removeClass("active");
+	// 		$(".virelo_header__slideout").removeClass("active");
 	// 		/* 处理开启关闭状态 */
 	// 		const $html = $("html");
-	// 		const $mask = $(".joe_header__mask");
-	// 		const $header_above = $(".joe_header__above");
-	// 		const $search_out = $(".joe_header__searchout");
+	// 		const $mask = $(".virelo_header__mask");
+	// 		const $header_above = $(".virelo_header__above");
+	// 		const $search_out = $(".virelo_header__searchout");
 	// 		console.log($search_out)
 	// 		console.log($search_out.hasClass("active"));
 	// 		if ($search_out.hasClass("active")) {
@@ -711,16 +711,16 @@ const commonContext = {
 	// },
 	/* 点击遮罩层关闭 */
 	maskClose() {
-		$(".joe_header__mask")
+		$(".virelo_header__mask")
 			.on("click", function (e) {
 				e.stopPropagation();
 				const $html = $("html");
 				$html.removeClass("disable-scroll");
-				$(".joe_header__mask").removeClass("active slideout");
-				$(".joe_header__searchout").removeClass("active");
-				$(".joe_header__slideout").removeClass("active");
-				$(".joe_header__toc").removeClass("active");
-				$(".joe_header__above").removeClass("solid");
+				$(".virelo_header__mask").removeClass("active slideout");
+				$(".virelo_header__searchout").removeClass("active");
+				$(".virelo_header__slideout").removeClass("active");
+				$(".virelo_header__toc").removeClass("active");
+				$(".virelo_header__above").removeClass("solid");
 
 				// 还原滚动位置
 				const lastScroll = window.sessionStorage.getItem("lastScroll");
@@ -731,12 +731,12 @@ const commonContext = {
 	},
 	/* 移动端侧边栏菜单手风琴 */
 	sideMenuMobile() {
-		$(".joe_header__slideout-menu .current")
+		$(".virelo_header__slideout-menu .current")
 			.parents(".panel-body")
 			.show()
 			.siblings(".panel")
 			.addClass("in");
-		$(".joe_header__slideout-menu .panel").on("click", function (e) {
+		$(".virelo_header__slideout-menu .panel").on("click", function (e) {
 			e.stopPropagation();
 			const $this = $(this);
 			const panelBox = $this.parent().parent();
@@ -753,12 +753,12 @@ const commonContext = {
 	},
 	/* 头部滚动 */
 	initHeadScroll() {
-		if (Joe.isMobile || ThemeConfig.enable_fixed_header) return;
+		if (Virelo.isMobile || ThemeConfig.enable_fixed_header) return;
 		let last_scroll_position = 0;
 		let new_scroll_position = 0;
-		const $joeHeader = $(".joe_header__above");
+		const $joeHeader = $(".virelo_header__above");
 		const $effectEl = $(
-			".joe_aside_post, .joe_aside .joe_aside__item:last-child"
+			".virelo_aside_post, .virelo_aside .virelo_aside__item:last-child"
 		);
 		const headerHeight = $joeHeader.height();
 		if ($effectEl) {
@@ -792,7 +792,7 @@ const commonContext = {
 	// 		const markedHtml = marked(item.innerHTML)
 	// 			.replace(
 	// 				/<img\ssrc[^>]*>/gm,
-	// 				"<i class=\"joe-font joe-icon-tupian\"></i>"
+	// 				"<i class=\"virelo-font virelo-icon-tupian\"></i>"
 	// 			)
 	// 			.replace(/bili\//g, "bili/hd/ic_emoji_");
 	// 		// 处理其中的表情包
@@ -828,7 +828,7 @@ const commonContext = {
 		hash = hash || window.decodeURIComponent(location.hash);
 		if (!hash) return;
 
-		const headerHeight = $(".joe_header").height();
+		const headerHeight = $(".virelo_header").height();
 		const $targetEl = $(hash);
 		if ($targetEl && $targetEl.length > 0) {
 			const scrollTop = $targetEl.offset().top - headerHeight - 15;
@@ -847,7 +847,7 @@ const commonContext = {
 	/* 加载鼠标特效 */
 	loadMouseEffect() {
 		if (
-			Joe.isMobile ||
+			Virelo.isMobile ||
       ThemeConfig.enable_clean_mode ||
       ThemeConfig.cursor_effect === "off"
 		)
@@ -859,7 +859,7 @@ const commonContext = {
 	/* 加载背景特效 */
 	loadBackdropEffect() {
 		if (
-			Joe.isMobile ||
+			Virelo.isMobile ||
       ThemeConfig.enable_clean_mode ||
       ThemeConfig.backdrop === "off"
 		)
@@ -880,7 +880,7 @@ const commonContext = {
 	},
 	/* 首页离屏提示 */
 	offscreenTip() {
-		if (Joe.isMobile || !ThemeConfig.enable_offscreen_tip) return;
+		if (Virelo.isMobile || !ThemeConfig.enable_offscreen_tip) return;
 		const OriginTitile = document.title;
 		let timer = null;
 		document.addEventListener("visibilitychange", function () {
@@ -928,10 +928,10 @@ const commonContext = {
 				? +ThemeConfig.birthday
 				: ThemeConfig.birthday
 		);
-		const $day = $(".joe_run__day");
-		const $hour = $(".joe_run__hour");
-		const $minute = $(".joe_run__minute");
-		const $second = $(".joe_run__second");
+		const $day = $(".virelo_run__day");
+		const $hour = $(".virelo_run__hour");
+		const $minute = $(".virelo_run__minute");
+		const $second = $(".virelo_run__second");
 		const getRunTime = () => {
 			const today = +new Date();
 			const timePast = today - birthDay.getTime();
@@ -957,7 +957,7 @@ const commonContext = {
 	},
 	/* 页面加载耗时（控制台） */
 	showLoadTime() {
-		if (Joe.isMobile || !ThemeConfig.show_loaded_time) return;
+		if (Virelo.isMobile || !ThemeConfig.show_loaded_time) return;
 		const consume_time = performance.now();
 		consume_time &&
       console.log(
@@ -1015,7 +1015,7 @@ const commonContext = {
 		 */
 		function getLinksFromHTML() {
 			const links = [];
-			const friendItems = document.querySelectorAll('.joe_detail__friends-item');
+			const friendItems = document.querySelectorAll('.virelo_detail__friends-item');
 			friendItems.forEach(item => {
 				const link = {
 					spec: {
@@ -1050,7 +1050,7 @@ const commonContext = {
 		 * @param {Array} data - 包含链接项的数据数组
 		 */
 		function renderer(data) {
-			const actionItem = document.querySelector('.joe_action_item.random');
+			const actionItem = document.querySelector('.virelo_action_item.random');
 			if (!actionItem) {
 				return;
 			}
