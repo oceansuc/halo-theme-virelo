@@ -294,7 +294,7 @@ const commonContext = {
 	},
 	/* 渲染PDF */
 	initPDF() {
-		const $pdfs = $("virelo-pdf");
+		const $pdfs = $("joe-pdf, virelo-pdf");
 		if (!$pdfs.length) return;
 		$pdfs.each((_index, item) => {
 			const $item = $(item);
