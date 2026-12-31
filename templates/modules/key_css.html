@@ -13,6 +13,19 @@
           filter: progid:DXImageTransform.Microsoft.BasicImage(grayscale=1);
       }
       [/]
+      /* 图标字体独立加载，不受“网站字体”选项影响 */
+      @font-face {
+          font-family: "Virelo Icons";
+          font-weight: 400;
+          font-style: normal;
+          font-display: swap;
+          src: url("[[${(#strings.trim(theme.config.basic.source_link) !='' && theme.config.basic.enable_source_link)? theme.config.basic.source_link : '/themes/theme-Virelo'}]]/assets/font/virelo_future.woff2") format("woff2");
+      }
+      .virelo-font {
+          font-family: "Virelo Icons" !important;
+          font-style: normal;
+          font-weight: normal;
+      }
       @font-face {
           font-family: "Virelo Font";
           font-weight: 400;
