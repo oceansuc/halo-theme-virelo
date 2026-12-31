@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="200" viewBox="0 0 350 200" role="img" aria-label="Virelo image unavailable">
+<rect width="350" height="200" rx="8" fill="#f3f6fb"/>
+<rect x="1" y="1" width="348" height="198" rx="8" fill="none" stroke="#dbe5f2"/>
+<g transform="translate(150 49)" fill="none" stroke="#1A73E8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<rect x="0" y="0" width="50" height="42" rx="7"/>
+<circle cx="35" cy="13" r="4"/>
+<path d="M6 35l13-13 9 9 6-6 10 10"/>
+</g>
+<circle cx="175" cy="110" r="2" fill="#1A73E8"/>
+<text x="175" y="137" text-anchor="middle" fill="#52647b" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">IMAGE UNAVAILABLE</text>
+<text x="175" y="164" text-anchor="middle" fill="#1A73E8" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="3">VIRELO</text>
+</svg>
