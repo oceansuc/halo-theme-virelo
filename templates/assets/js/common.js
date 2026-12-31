@@ -427,27 +427,26 @@ const commonContext = {
 	initExternalLink() {
 		let $allLink;
 
-		if (ThemeConfig.link_behavior !== "default") {
-			// 自定义行为（全局处理，不包括导航条和页脚，导航条可以在后台管理-菜单中配置）
-			$allLink = $(".virelo_main_container a[href]"); // 页面中所有a标签
-
+		if (ThemeConfig.link_behavior === "smart" || ThemeConfig.link_behavior === "current" || ThemeConfig.link_behavior === "new") {
+			// 自定义行为（全局处理，不包括导航条和页脚）
+			$allLink = $(".virelo_main_container a[href]");
 			if (!$allLink.length) return;
-
 			$allLink.each(function () {
 				const $this = $(this);
-				const curHref=$this.attr("href");
-				if(!curHref.includes("javascript:;")){
-					let target = "";
-					target =
-          ThemeConfig.link_behavior === "new" &&
-          !$this.attr("href").startsWith("#")
-          	? "_blank"
-          	: "";
-					$this.attr({
-						target,
-						rel: "noopener noreferrer nofollow",
-					});
+				const curHref = $this.attr("href") || "";
+				if (!curHref || curHref.startsWith("#") || curHref.startsWith("javascript:")) return;
+				let target = "";
+				if (ThemeConfig.link_behavior === "new") {
+					target = "_blank";
+				} else if (ThemeConfig.link_behavior === "smart") {
+					try {
+						const linkUrl = new URL(curHref, window.location.href);
+						target = linkUrl.origin === window.location.origin ? "" : "_blank";
+					} catch (e) {
+						target = "_blank";
+					}
 				}
+				$this.attr({ target, rel: "noopener noreferrer nofollow" });
 			});
 		} else {
 			// 主题默认行为（只处理了部分页面的a标签）
@@ -792,16 +791,6 @@ const commonContext = {
 			`${ThemeConfig.BASE_RES_URL}/assets/effect/backdrop/${ThemeConfig.backdrop}.js`
 		);
 	},
-	/* 自定义favicon */
-	setFavicon() {
-		if (!ThemeConfig.favicon) return;
-		const favicon = new Favico();
-		const image = new Image();
-		image.onload = function () {
-			favicon.image(image);
-		};
-		image.src = ThemeConfig.favicon;
-	},
 	/* 首页离屏提示 */
 	offscreenTip() {
 		if (Virelo.isMobile || !ThemeConfig.enable_offscreen_tip) return;
@@ -1012,7 +1001,6 @@ const commonContext = {
 		"foldCode",
 		"loadMouseEffect",
 		"loadBackdropEffect",
-		"setFavicon",
 		"initUV",
 		"showLoadTime",
 		"debug",
