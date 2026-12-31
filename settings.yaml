@@ -682,15 +682,17 @@ spec:
           id: link_behavior
           key: link_behavior
           label: 链接跳转行为（全局-内容区域）
-          value: 'default'
-          help: '配置网站 “内容区域（不包含导航条和页脚）” 的 a 标签跳转行为，暂时提供 3 种供选择【默认：遵循主题默认行为；当前页：在当前页打开链接；新标签：在新标签页中打开链接】'
+          value: 'smart'
+          help: '站内链接在当前页打开，外部链接在新标签页打开；仅作用于内容区域（不包含导航条和页脚）。'
           options:
+            - value: smart
+              label: 站内当前页 / 外链新标签
             - value: default
-              label: 默认
+              label: 默认（遵循主题默认行为）
             - value: current
-              label: 当前页
+              label: 当前页（全部链接）
             - value: new
-              label: 新标签
+              label: 新标签（全部链接）
         - $formkit: switch
           name: enable_show_in_up
           id: enable_show_in_up
@@ -3180,13 +3182,6 @@ spec:
       label: 自定义
       formSchema:
         - $formkit: attachment
-          name: favicon
-          id: favicon
-          key: favicon
-          label: 自定义favicon
-          value: ''
-          help: '覆盖博客默认的favicon图标，尺寸64*64，格式jpg、png等'
-        - $formkit: attachment
           name: custom_font
           id: custom_font
           key: custom_font
@@ -3200,14 +3195,6 @@ spec:
           label: 字体图标链接
           value: ''
           help: '填入iconfont生成的图标链接，无需link标签，将插入head标签尾部'
-        - $formkit: code
-          name: custom_css
-          id: custom_css
-          key: custom_css
-          label: 自定义CSS
-          value: ''
-          help: '已不再生效，请使用 Halo 自带的代码注入代替，https://docs.halo.run/user-guide/settings#%E4%BB%A3%E7%A0%81%E6%B3%A8%E5%85%A5'
-          language: css
         - $formkit: code
           name: custom_js_head
           id: custom_js_head
