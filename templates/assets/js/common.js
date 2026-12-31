@@ -441,12 +441,18 @@ const commonContext = {
 				} else if (ThemeConfig.link_behavior === "smart") {
 					try {
 						const linkUrl = new URL(curHref, window.location.href);
-						target = linkUrl.origin === window.location.origin ? "" : "_blank";
+						if (linkUrl.protocol === "http:" || linkUrl.protocol === "https:") {
+							target = linkUrl.origin === window.location.origin ? "" : "_blank";
+						}
 					} catch (e) {
-						target = "_blank";
+						target = "";
 					}
 				}
-				$this.attr({ target, rel: "noopener noreferrer nofollow" });
+				if (target === "_blank") {
+					$this.attr({ target, rel: "noopener noreferrer nofollow" });
+				} else {
+					$this.removeAttr("target rel");
+				}
 			});
 		} else {
 			// 主题默认行为（只处理了部分页面的a标签）
